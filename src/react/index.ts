@@ -65,6 +65,7 @@ export {
   CanvasPage,
   ConsolePage,
   DataPanel,
+  FilterToolbar,
   KpiStrip,
   PortalPage,
 } from "./layout.js";

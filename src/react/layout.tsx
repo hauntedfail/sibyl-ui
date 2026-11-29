@@ -25,7 +25,7 @@ export function ConsolePage({
   className?: string;
 }) {
   return (
-    <div data-sibyl-template="ConsolePage" className={cn("space-y-6", className)}>
+    <div data-sibyl-template="ConsolePage" className={cn("space-y-5", className)}>
       <PageHeader title={title} description={description} actions={actions} />
       {notice}
       {kpis}
@@ -89,7 +89,8 @@ export function CanvasPage({
 }
 
 /**
- * Bounded KPI metric strip (maximum 4 cards per strip, matching Lean 4 budget).
+ * Unified hairline-divided KPI metric rail (maximum 4 metrics per strip,
+ * matching Lean 4 budget). Eliminates floating multi-card box clutter.
  */
 export function KpiStrip({
   columns = 4,
@@ -102,12 +103,37 @@ export function KpiStrip({
 }) {
   const colClass =
     columns === 2
-      ? "sm:grid-cols-2"
+      ? "sm:grid-cols-2 sm:divide-x"
       : columns === 3
-        ? "sm:grid-cols-3"
-        : "sm:grid-cols-2 lg:grid-cols-4";
+        ? "sm:grid-cols-3 sm:divide-x"
+        : "sm:grid-cols-2 lg:grid-cols-4 lg:divide-x";
   return (
-    <div data-sibyl-kpi-strip={columns} className={cn("grid gap-4", colClass, className)}>
+    <div
+      data-sibyl-kpi-strip={columns}
+      className={cn(
+        "grid divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface sm:divide-y-0",
+        colClass,
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Lightweight borderless toolbar for search, filters, and view controls —
+ * keeps controls flush instead of wrapping them in extra bordered cards.
+ */
+export function FilterToolbar({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
       {children}
     </div>
   );

@@ -2,21 +2,21 @@
 
 :root {
   /* Canonical surface hierarchy (monotone increasing luminance, Lean 4 proven) */
-  --bg-canvas: #090b0d;
-  --bg-input: #0b0e11;
-  --bg-rail: #0d1014;
-  --bg-surface: #12161b;
-  --bg-surface-hover: #171c22;
-  --bg-elevated: #1c222a;
+  --bg-canvas: #07080a;
+  --bg-input: #0b0d10;
+  --bg-rail: #0e1014;
+  --bg-surface: #13161b;
+  --bg-surface-hover: #191d24;
+  --bg-elevated: #20252f;
 
   /* Borders (2 steps) */
-  --border-subtle: #222a33;
-  --border-strong: #323e4b;
+  --border-subtle: #272d38;
+  --border-strong: #3b4454;
 
   /* Ink (3 steps, all Lean-proven >= 4.5:1 WCAG AA on every surface) */
-  --ink-primary: #eef2f5;
-  --ink-secondary: #b4c0ca;
-  --ink-muted: #91a0ad;
+  --ink-primary: #f5f7fa;
+  --ink-secondary: #c4ccd6;
+  --ink-muted: #94a0b0;
 
   /* Signature accent (blue-green / teal) */
   --accent: #14b8a6;

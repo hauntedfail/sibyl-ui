@@ -20,7 +20,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2 border-b border-line bg-rail px-4 py-3",
+        "flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5",
         className,
       )}
       {...props}
@@ -45,13 +45,13 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-3.5">
       <div className="min-w-0">
         <h1 className="text-xl font-semibold tracking-tight text-ink">
           {title}
         </h1>
         {description && (
-          <p className="mt-1 text-sm text-ink-secondary">{description}</p>
+          <p className="mt-0.5 text-sm text-ink-secondary">{description}</p>
         )}
       </div>
       {actions && (
@@ -117,25 +117,25 @@ export function StatCard({
 
   const body = (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-ink-muted">{label}</span>
-        {icon && <span className="text-ink-muted">{icon}</span>}
+      <div className="flex items-center gap-1.5 text-ink-muted">
+        {icon && <span className="shrink-0 opacity-75">{icon}</span>}
+        <span className="truncate text-xs font-medium">{label}</span>
       </div>
       <div
         className={cn(
-          "mt-2 truncate font-mono text-2xl font-semibold tracking-tight tabular-nums",
+          "mt-1 truncate font-mono text-xl font-semibold tracking-tight tabular-nums",
           valueClass,
         )}
       >
         {value}
       </div>
-      {sub && <div className="mt-1.5 truncate text-xs text-ink-muted">{sub}</div>}
+      {sub && <div className="mt-0.5 truncate text-xs text-ink-muted">{sub}</div>}
     </>
   );
 
   if (href) {
     const linkClass =
-      "block rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright";
+      "block px-4 py-3 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-bright";
     if (linkComponent) {
       const LinkComp = linkComponent;
       return (
@@ -151,9 +151,7 @@ export function StatCard({
     );
   }
 
-  return (
-    <div className="rounded-lg border border-line bg-surface p-4">{body}</div>
-  );
+  return <div className="px-4 py-3">{body}</div>;
 }
 
 export const INPUT_CLASS =
@@ -218,10 +216,10 @@ export function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
+        "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
         active
-          ? "border-accent-line bg-accent-soft text-ink"
-          : "border-line bg-surface text-ink-secondary hover:border-line-strong hover:bg-elevated hover:text-ink",
+          ? "border-line-strong bg-elevated text-ink"
+          : "border-transparent bg-transparent text-ink-muted hover:bg-surface-hover hover:text-ink",
         className,
       )}
     >
