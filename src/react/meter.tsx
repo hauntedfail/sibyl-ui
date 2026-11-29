@@ -60,7 +60,7 @@ export function UsageMeter({
     >
       <div
         className={cn(
-          "h-full transition-[width] duration-150",
+          "h-full transition-[width] duration-300 ease-out",
           FILL_BY_TONE[tone],
         )}
         style={{ width: `${clamped}%` }}

@@ -37,6 +37,7 @@ export function RankedBarChart({
   ariaLabel,
   emptyTitle = "No breakdown data",
   emptyDescription = "Entries will appear here once usage or spend is recorded.",
+  onItemClick,
   className,
 }: {
   items: RankedBarItem[];
@@ -46,36 +47,27 @@ export function RankedBarChart({
   ariaLabel: string;
   emptyTitle?: string;
   emptyDescription?: string;
+  onItemClick?: (item: RankedBarItem) => void;
   className?: string;
 }) {
   const positive = items.filter((item) => item.value > 0);
   if (positive.length === 0) {
-    return (
-      <EmptyState
-        title={emptyTitle}
-        description={emptyDescription}
-        className={cn("py-8", className)}
-      />
-    );
+    return <EmptyState title={emptyTitle} description={emptyDescription} className={cn("py-8", className)} />;
   }
-
   const visible = positive.slice(0, maxItems);
   const maxVal = Math.max(...visible.map((it) => it.value), 1);
 
   return (
-    <div
-      role="list"
-      aria-label={ariaLabel}
-      className={cn("space-y-3", className)}
-    >
-      {visible.map((item, idx) => {
+    <div role="list" aria-label={ariaLabel} className={cn("space-y-3", className)}>
+      {visible.map((item) => {
         const barPct =
           scaleMode === "percent" && typeof item.sharePct === "number"
             ? Math.max(0, Math.min(100, item.sharePct))
             : Math.max(2, Math.min(100, (item.value / maxVal) * 100));
+        // Never arbitrarily color rank #1 green/accent; color must encode real semantic identity.
         const fill =
           item.color ??
-          (item.tone ? chartColor(item.tone) : idx === 0 ? chartColor("accent") : chartColor("inkSecondary"));
+          (item.tone ? chartColor(item.tone) : chartColor("inkSecondary"));
         const segs = item.segments?.filter((s) => s.value > 0) ?? [];
         const segSum = segs.reduce((acc, s) => acc + s.value, 0);
 
@@ -83,26 +75,37 @@ export function RankedBarChart({
           <div
             key={item.key}
             role="listitem"
-            className="space-y-1.5 rounded-md px-1.5 py-1 transition-colors duration-150 hover:bg-surface-hover"
+            onClick={onItemClick ? () => onItemClick(item) : undefined}
+            className={cn(
+              "space-y-1.5 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-surface-hover",
+              onItemClick && "cursor-pointer",
+            )}
           >
             <div className="flex items-baseline justify-between gap-3 text-xs">
-              <div className="flex min-w-0 items-baseline gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                {item.color && (
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                )}
                 <span
                   className={cn(
-                    "truncate font-medium text-ink",
-                    monoLabel && "font-mono",
+                    "truncate text-sm font-medium text-ink",
+                    monoLabel && "font-mono text-xs",
                   )}
                 >
                   {item.label}
                 </span>
                 {item.sublabel && (
-                  <span className="truncate text-ink-muted">{item.sublabel}</span>
+                  <span className="truncate text-xs text-ink-muted">{item.sublabel}</span>
                 )}
               </div>
               <div className="flex shrink-0 items-baseline gap-2.5 font-mono tabular-nums">
-                <span className="font-semibold text-ink">{item.valueText}</span>
+                <span className="text-sm font-semibold text-ink">{item.valueText}</span>
                 {typeof item.sharePct === "number" && (
-                  <span className="w-12 text-right text-ink-muted">
+                  <span className="w-12 text-right text-xs text-ink-muted">
                     {item.sharePct.toFixed(1)}%
                   </span>
                 )}
@@ -115,7 +118,7 @@ export function RankedBarChart({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(barPct)}
-              className="flex h-2 w-full overflow-hidden rounded-md border border-line bg-input"
+              className="flex h-2 w-full overflow-hidden rounded-md bg-input"
             >
               {segs.length > 0 && segSum > 0 ? (
                 segs.map((seg, si) => {
@@ -123,7 +126,7 @@ export function RankedBarChart({
                   return (
                     <div
                       key={seg.key}
-                      className="h-full transition-[width] duration-150"
+                      className="h-full transition-[width] duration-300 ease-out"
                       style={{
                         width: `${widthPct.toFixed(2)}%`,
                         backgroundColor: seg.color ?? chartSeriesColor(si),
@@ -133,7 +136,7 @@ export function RankedBarChart({
                 })
               ) : (
                 <div
-                  className="h-full rounded-md transition-[width] duration-150"
+                  className="h-full rounded-md transition-[width] duration-300 ease-out"
                   style={{
                     width: `${barPct.toFixed(2)}%`,
                     backgroundColor: fill,
@@ -169,6 +172,8 @@ export function DonutBreakdownChart({
   ariaLabel,
   emptyTitle = "No distribution data",
   emptyDescription = "Proportional share will appear here once values are recorded.",
+  selectedKey = null,
+  onSelectKey,
   className,
 }: {
   slices: DonutSlice[];
@@ -177,9 +182,12 @@ export function DonutBreakdownChart({
   ariaLabel: string;
   emptyTitle?: string;
   emptyDescription?: string;
+  selectedKey?: string | null;
+  onSelectKey?: (key: string | null) => void;
   className?: string;
 }) {
-  const [activeKey, setActiveKey] = React.useState<string | null>(null);
+  const [hoveredKey, setHoveredKey] = React.useState<string | null>(null);
+  const activeKey = hoveredKey ?? selectedKey;
 
   const positive = slices.filter((s) => s.value > 0);
   const total = positive.reduce((acc, s) => acc + s.value, 0);
@@ -204,15 +212,20 @@ export function DonutBreakdownChart({
     ? enriched.find((s) => s.key === activeKey) ?? null
     : null;
 
+  const toggleSelect = (key: string) => {
+    if (!onSelectKey) return;
+    onSelectKey(selectedKey === key ? null : key);
+  };
+
   let offset = 0;
 
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-5 sm:flex-row sm:items-center",
+        "flex flex-col items-center gap-6 sm:flex-row sm:items-center",
         className,
       )}
-      onMouseLeave={() => setActiveKey(null)}
+      onMouseLeave={() => setHoveredKey(null)}
     >
       <div className="relative h-40 w-40 shrink-0">
         <svg
@@ -250,10 +263,23 @@ export function DonutBreakdownChart({
                 strokeDashoffset={dashOffset.toFixed(2)}
                 transform={`rotate(-90 ${DONUT_SIZE / 2} ${DONUT_SIZE / 2})`}
                 opacity={isDimmed ? 0.32 : 1}
+                className={cn(
+                  "transition-[stroke-width,opacity] duration-200 ease-out",
+                  onSelectKey && "cursor-pointer",
+                )}
                 tabIndex={0}
+                role={onSelectKey ? "button" : undefined}
+                aria-pressed={onSelectKey ? selectedKey === s.key : undefined}
                 aria-label={`${s.label}: ${s.valueText} (${s.pct.toFixed(1)}%)`}
-                onMouseEnter={() => setActiveKey(s.key)}
-                onFocus={() => setActiveKey(s.key)}
+                onMouseEnter={() => setHoveredKey(s.key)}
+                onFocus={() => setHoveredKey(s.key)}
+                onClick={() => toggleSelect(s.key)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleSelect(s.key);
+                  }
+                }}
               />
             );
           })}
@@ -270,20 +296,30 @@ export function DonutBreakdownChart({
 
       <div className="w-full min-w-0 flex-1 space-y-1.5">
         {enriched.map((s) => {
+          const isSelected = selectedKey === s.key;
           const isActive = activeKey === s.key;
+          const interactive = Boolean(onSelectKey);
           return (
-            <div
+            <button
               key={s.key}
-              onMouseEnter={() => setActiveKey(s.key)}
+              type="button"
+              onMouseEnter={() => setHoveredKey(s.key)}
+              onClick={() => toggleSelect(s.key)}
+              aria-pressed={interactive ? isSelected : undefined}
               className={cn(
-                "flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs transition-colors duration-150",
-                isActive ? "bg-surface-hover" : "hover:bg-surface-hover",
+                "flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
+                interactive ? "cursor-pointer" : "cursor-default",
+                isSelected
+                  ? "bg-elevated ring-1 ring-line-strong"
+                  : isActive
+                    ? "bg-surface-hover"
+                    : "hover:bg-surface-hover",
               )}
             >
               <div className="flex min-w-0 items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full"
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: s.color }}
                 />
                 <span className="truncate font-medium text-ink">{s.label}</span>
@@ -297,7 +333,7 @@ export function DonutBreakdownChart({
                   {s.pct.toFixed(1)}%
                 </span>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>
