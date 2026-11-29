@@ -1,3 +1,9 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "@fontsource/ibm-plex-sans-jp/500.css";
+@import "@fontsource/ibm-plex-sans-jp/600.css";
+@import "@fontsource-variable/jetbrains-mono";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -88,7 +94,7 @@
 
   --color-scrim: var(--scrim);
 
-  --font-sans: "Inter Variable", "Inter", "Hiragino Sans",
+  --font-sans: "Inter Variable", "Inter", "IBM Plex Sans JP", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
     SFMono-Regular, Menlo, Monaco, Consolas, monospace;
