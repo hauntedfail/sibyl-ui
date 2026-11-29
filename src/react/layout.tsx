@@ -25,7 +25,10 @@ export function ConsolePage({
   className?: string;
 }) {
   return (
-    <div data-sibyl-template="ConsolePage" className={cn("space-y-7", className)}>
+    <div
+      data-sibyl-template="ConsolePage"
+      className={cn("sibyl-enter space-y-7", className)}
+    >
       <PageHeader title={title} description={description} actions={actions} />
       {notice}
       {kpis}
@@ -52,7 +55,7 @@ export function PortalPage({
   return (
     <div
       data-sibyl-template="PortalPage"
-      className={cn("mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-6", className)}
+      className={cn("sibyl-enter mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-6", className)}
     >
       {header}
       {notice}
@@ -144,6 +147,7 @@ export function FilterToolbar({
  */
 export function DataPanel({
   title,
+  subtitle,
   meta,
   icon,
   actions,
@@ -152,6 +156,7 @@ export function DataPanel({
   className,
 }: {
   title: React.ReactNode;
+  subtitle?: React.ReactNode;
   meta?: React.ReactNode;
   icon?: React.ReactNode;
   actions?: React.ReactNode;
@@ -161,17 +166,28 @@ export function DataPanel({
 }) {
   return (
     <Card className={cn("overflow-hidden", className)}>
-      <CardHeader>
-        <div className="flex min-w-0 items-center gap-2">
-          {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-          <h2 className="truncate text-sm font-semibold text-ink">{title}</h2>
-          {meta !== undefined && (
-            <span className="font-mono text-xs text-ink-muted tabular-nums">
-              {meta}
-            </span>
+      <CardHeader className="gap-x-4 gap-y-2.5 px-5 py-4">
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
+            <h2 className="truncate text-sm font-semibold tracking-tight text-ink">
+              {title}
+            </h2>
+            {meta !== undefined && (
+              <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">
+                {meta}
+              </span>
+            )}
+          </div>
+          {subtitle && (
+            <p className="truncate text-xs text-ink-muted">{subtitle}</p>
           )}
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+        {actions && (
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {actions}
+          </div>
+        )}
       </CardHeader>
       {banner}
       {children}
