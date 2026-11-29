@@ -67,7 +67,7 @@ export function TableTh({
 }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className={cn("px-4 py-3 font-medium whitespace-nowrap", className)}
+      className={cn("px-3.5 py-2 font-medium whitespace-nowrap", className)}
       {...props}
     />
   );
@@ -79,7 +79,7 @@ export function TableTd({
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("px-4 py-3.5 align-middle text-sm", className)}
+      className={cn("px-3.5 py-2.5 align-middle text-sm", className)}
       {...props}
     />
   );
@@ -96,7 +96,7 @@ export function TableDetailRow({
 }) {
   return (
     <tr className="bg-rail">
-      <td colSpan={colSpan} className={cn("px-5 py-4", className)}>
+      <td colSpan={colSpan} className={cn("px-4 py-3", className)}>
         {children}
       </td>
     </tr>

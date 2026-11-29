@@ -9,17 +9,17 @@
  */
 
 export const DESIGN_COLORS = {
-  canvas: "#0a0b0d",
-  input: "#0f1013",
-  rail: "#111216",
-  surface: "#15171c",
-  surfaceHover: "#1c1f26",
-  elevated: "#242831",
-  line: "#434750",
-  lineStrong: "#5f6572",
-  ink: "#eceff4",
-  inkSecondary: "#b9c0cc",
-  inkMuted: "#8c94a3",
+  canvas: "#090a0c",
+  input: "#0d0f13",
+  rail: "#101217",
+  surface: "#151820",
+  surfaceHover: "#1c202a",
+  elevated: "#242936",
+  line: "#272c38",
+  lineStrong: "#384052",
+  ink: "#e6e9ef",
+  inkSecondary: "#b2bac7",
+  inkMuted: "#8790a0",
   accent: "#14b8a6",
   accentBright: "#2dd4bf",
   accentInk: "#041312",
@@ -33,9 +33,8 @@ export const DESIGN_COLORS = {
 export type DesignColorKey = keyof typeof DESIGN_COLORS;
 
 export const DESIGN_RADII_PX = {
-  control: 6,
-  panel: 8,
-  pill: 9999,
+  control: 4,
+  panel: 6,
 } as const;
 
 export const DESIGN_CONTROL_HEIGHTS_PX = {

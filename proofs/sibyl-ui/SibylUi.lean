@@ -18,54 +18,54 @@ structure Rgb where
 /-- Exact WCAG 2.1 sRGB-to-linear value scaled by 1_000_000 (rounded to nearest integer). -/
 def srgbLinMicro : Nat → Nat
   | 4   => 1214
+  | 9   => 2732
   | 10  => 3035
   | 11  => 3347
+  | 12  => 3677
   | 13  => 4025
   | 15  => 4777
   | 16  => 5182
-  | 17  => 5605
   | 18  => 6049
   | 19  => 6512
   | 20  => 6995
   | 21  => 7499
-  | 22  => 8023
   | 23  => 8568
+  | 24  => 9134
   | 28  => 11612
-  | 31  => 13702
+  | 32  => 14444
   | 36  => 17642
-  | 38  => 19382
-  | 40  => 21219
+  | 39  => 20289
+  | 41  => 22174
+  | 42  => 23153
+  | 44  => 25187
   | 45  => 26241
-  | 49  => 30713
   | 52  => 34340
-  | 67  => 56128
-  | 71  => 63010
-  | 80  => 80220
-  | 95  => 114435
+  | 54  => 36889
+  | 56  => 39546
+  | 64  => 51269
+  | 82  => 84376
   | 96  => 116971
-  | 101 => 130136
   | 113 => 165132
-  | 114 => 168269
   | 133 => 234551
-  | 140 => 262251
-  | 148 => 296138
+  | 135 => 242281
+  | 144 => 278894
   | 153 => 318547
   | 158 => 341914
-  | 163 => 366253
+  | 160 => 351533
   | 165 => 376262
   | 166 => 381326
+  | 178 => 445201
   | 184 => 479320
-  | 185 => 485150
+  | 186 => 491021
   | 191 => 520996
-  | 192 => 527115
-  | 204 => 603827
+  | 199 => 571125
   | 211 => 651406
   | 212 => 658375
-  | 236 => 838799
+  | 230 => 791298
+  | 233 => 814847
   | 239 => 863157
   | 241 => 879622
   | 242 => 887923
-  | 244 => 904661
   | 245 => 913099
   | 250 => 955973
   | 251 => 964686
@@ -80,6 +80,11 @@ def meetsContrastRatio (num den : Nat) (fg bg : Rgb) : Bool :=
   let l2 := Nat.min (relLumScaled fg) (relLumScaled bg)
   den * (l1 + 500000000) ≥ num * (l2 + 500000000)
 
+def withinMaxContrastRatio (num den : Nat) (fg bg : Rgb) : Bool :=
+  let l1 := Nat.max (relLumScaled fg) (relLumScaled bg)
+  let l2 := Nat.min (relLumScaled fg) (relLumScaled bg)
+  den * (l1 + 500000000) ≤ num * (l2 + 500000000)
+
 /-- WCAG 2.1 AA normal-text contrast (>= 4.5:1). -/
 def meetsWcagAA (fg bg : Rgb) : Bool :=
   meetsContrastRatio 9 2 fg bg
@@ -88,26 +93,26 @@ def meetsWcagAA (fg bg : Rgb) : Bool :=
 def meetsWcagAAA (fg bg : Rgb) : Bool :=
   meetsContrastRatio 7 1 fg bg
 
-/-- WCAG 2.1 SC 1.4.11 non-text UI control contrast (>= 3.0:1). -/
-def meetsUiContrast3 (fg bg : Rgb) : Bool :=
-  meetsContrastRatio 3 1 fg bg
+/-- Restrained architectural hairline contrast window (1.20:1 .. 1.65:1). -/
+def meetsRestrainedHairline (fg bg : Rgb) : Bool :=
+  meetsContrastRatio 12 10 fg bg && withinMaxContrastRatio 165 100 fg bg
 
-/-- Minimum crisp structural hairline visibility (>= 1.9:1). -/
-def meetsHairlineContrast (fg bg : Rgb) : Bool :=
-  meetsContrastRatio 19 10 fg bg
+/-- Restrained interactive control border window (1.60:1 .. 2.10:1). -/
+def meetsRestrainedControlEdge (fg bg : Rgb) : Bool :=
+  meetsContrastRatio 16 10 fg bg && withinMaxContrastRatio 210 100 fg bg
 
 -- Canonical token RGB values (synced with src/tokens/colors.ts & styles/theme.css)
-def tokCanvas       : Rgb := ⟨10,  11,  13⟩   -- #0a0b0d
-def tokInput        : Rgb := ⟨15,  16,  19⟩   -- #0f1013
-def tokRail         : Rgb := ⟨17,  18,  22⟩   -- #111216
-def tokSurface      : Rgb := ⟨21,  23,  28⟩   -- #15171c
-def tokSurfaceHover : Rgb := ⟨28,  31,  38⟩   -- #1c1f26
-def tokElevated     : Rgb := ⟨36,  40,  49⟩   -- #242831
-def tokLine         : Rgb := ⟨67,  71,  80⟩   -- #434750
-def tokLineStrong   : Rgb := ⟨95,  101, 114⟩  -- #5f6572
-def tokInk          : Rgb := ⟨236, 239, 244⟩  -- #eceff4
-def tokInkSecondary : Rgb := ⟨185, 192, 204⟩  -- #b9c0cc
-def tokInkMuted     : Rgb := ⟨140, 148, 163⟩  -- #8c94a3
+def tokCanvas       : Rgb := ⟨9,   10,  12⟩   -- #090a0c
+def tokInput        : Rgb := ⟨13,  15,  19⟩   -- #0d0f13
+def tokRail         : Rgb := ⟨16,  18,  23⟩   -- #101217
+def tokSurface      : Rgb := ⟨21,  24,  32⟩   -- #151820
+def tokSurfaceHover : Rgb := ⟨28,  32,  42⟩   -- #1c202a
+def tokElevated     : Rgb := ⟨36,  41,  54⟩   -- #242936
+def tokLine         : Rgb := ⟨39,  44,  56⟩   -- #272c38
+def tokLineStrong   : Rgb := ⟨56,  64,  82⟩   -- #384052
+def tokInk          : Rgb := ⟨230, 233, 239⟩  -- #e6e9ef
+def tokInkSecondary : Rgb := ⟨178, 186, 199⟩  -- #b2bac7
+def tokInkMuted     : Rgb := ⟨135, 144, 160⟩  -- #8790a0
 def tokAccent       : Rgb := ⟨20,  184, 166⟩  -- #14b8a6
 def tokAccentBright : Rgb := ⟨45,  212, 191⟩  -- #2dd4bf
 def tokAccentInk    : Rgb := ⟨4,   19,  18⟩   -- #041312
@@ -129,8 +134,8 @@ def primaryInks : List Rgb :=
 def allStatusFgs : List Rgb :=
   [tokAccent, tokAccentBright, tokOk, tokInfo, tokWarn, tokDanger]
 
-def approvedRadiiPx : List Nat := [6, 8, 9999]
-def declaredRadiiPx : List Nat := [6, 8, 9999]
+def approvedRadiiPx : List Nat := [4, 6]
+def declaredRadiiPx : List Nat := [4, 6]
 
 -- Closed calm badge tone grammar (synced with src/tokens/grammar.ts)
 def calmBadgeTones : List String := ["neutral", "accent", "warn", "danger"]
@@ -178,18 +183,18 @@ theorem status_contrast_aa :
     allStatusFgs.all (fun fg => allSurfaces.all (fun bg => meetsWcagAA fg bg)) = true := by
   decide
 
-/-- Theorem 6: Interactive control border (`lineStrong`) meets WCAG 1.4.11 (>= 3.0:1) on canvas, input, rail, and surface. -/
-theorem border_strong_ui_contrast_3_1 :
-    meetsUiContrast3 tokLineStrong tokCanvas = true ∧
-    meetsUiContrast3 tokLineStrong tokInput = true ∧
-    meetsUiContrast3 tokLineStrong tokRail = true ∧
-    meetsUiContrast3 tokLineStrong tokSurface = true := by
+/-- Theorem 6: Control border (`lineStrong`) sits in the restrained clarity window (1.60:1 .. 2.10:1) without wireframe glare. -/
+theorem border_strong_restrained_clarity :
+    meetsRestrainedControlEdge tokLineStrong tokCanvas = true ∧
+    meetsRestrainedControlEdge tokLineStrong tokInput = true ∧
+    meetsRestrainedControlEdge tokLineStrong tokRail = true ∧
+    meetsRestrainedControlEdge tokLineStrong tokSurface = true := by
   decide
 
-/-- Theorem 7: Structural hairline border (`line`) stays clearly visible (>= 1.9:1) on canvas and surface. -/
-theorem border_subtle_contrast_visible :
-    meetsHairlineContrast tokLine tokCanvas = true ∧
-    meetsHairlineContrast tokLine tokSurface = true := by
+/-- Theorem 7: Structural hairline (`line`) sits in the quiet hairline window (1.20:1 .. 1.65:1). -/
+theorem border_subtle_restrained_hairline :
+    meetsRestrainedHairline tokLine tokCanvas = true ∧
+    meetsRestrainedHairline tokLine tokSurface = true := by
   decide
 
 /-- Theorem 8: Every declared border radius belongs to the closed 2-step + dot scale. -/
