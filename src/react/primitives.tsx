@@ -20,7 +20,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5",
+        "flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5",
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ export function CardBody({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-4", className)} {...props} />;
+  return <div className={cn("p-5", className)} {...props} />;
 }
 
 export function PageHeader({
@@ -45,17 +45,17 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-3.5">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
       <div className="min-w-0">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {title}
         </h1>
         {description && (
-          <p className="mt-0.5 text-sm text-ink-secondary">{description}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{description}</p>
         )}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2">{actions}</div>
+        <div className="flex flex-wrap items-center gap-2.5">{actions}</div>
       )}
     </div>
   );
@@ -117,25 +117,25 @@ export function StatCard({
 
   const body = (
     <>
-      <div className="flex items-center gap-1.5 text-ink-muted">
-        {icon && <span className="shrink-0 opacity-75">{icon}</span>}
-        <span className="truncate text-xs font-medium">{label}</span>
+      <div className="flex items-center gap-2 text-ink-secondary">
+        {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
+        <span className="truncate text-sm font-medium">{label}</span>
       </div>
       <div
         className={cn(
-          "mt-1 truncate font-mono text-xl font-semibold tracking-tight tabular-nums",
+          "mt-1.5 truncate font-mono text-2xl font-semibold tracking-tight tabular-nums",
           valueClass,
         )}
       >
         {value}
       </div>
-      {sub && <div className="mt-0.5 truncate text-xs text-ink-muted">{sub}</div>}
+      {sub && <div className="mt-1 truncate text-xs text-ink-muted">{sub}</div>}
     </>
   );
 
   if (href) {
     const linkClass =
-      "block px-4 py-3 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-bright";
+      "block px-5 py-4 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-bright";
     if (linkComponent) {
       const LinkComp = linkComponent;
       return (
@@ -151,14 +151,14 @@ export function StatCard({
     );
   }
 
-  return <div className="px-4 py-3">{body}</div>;
+  return <div className="px-5 py-4">{body}</div>;
 }
 
 export const INPUT_CLASS =
-  "h-9 w-full rounded-md border border-line bg-input px-3 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-line-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-50";
+  "h-10 w-full rounded-md border border-line-strong bg-input px-3.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus:border-accent-bright focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-rail disabled:text-ink-muted disabled:border-line";
 
 export const TEXTAREA_CLASS =
-  "w-full rounded-md border border-line bg-input px-3 py-2 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-line-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-md border border-line-strong bg-input px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus:border-accent-bright focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-rail disabled:text-ink-muted disabled:border-line";
 
 export function Input({
   className,
@@ -216,10 +216,10 @@ export function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
+        "inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
         active
           ? "border-line-strong bg-elevated text-ink"
-          : "border-transparent bg-transparent text-ink-muted hover:bg-surface-hover hover:text-ink",
+          : "border-transparent bg-transparent text-ink-secondary hover:bg-surface-hover hover:text-ink",
         className,
       )}
     >

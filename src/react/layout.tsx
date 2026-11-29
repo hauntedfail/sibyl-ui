@@ -25,7 +25,7 @@ export function ConsolePage({
   className?: string;
 }) {
   return (
-    <div data-sibyl-template="ConsolePage" className={cn("space-y-5", className)}>
+    <div data-sibyl-template="ConsolePage" className={cn("space-y-7", className)}>
       <PageHeader title={title} description={description} actions={actions} />
       {notice}
       {kpis}

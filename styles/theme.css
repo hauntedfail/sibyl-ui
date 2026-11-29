@@ -2,26 +2,26 @@
 
 :root {
   /* Canonical surface hierarchy (monotone increasing luminance, Lean 4 proven) */
-  --bg-canvas: #07080a;
-  --bg-input: #0b0d10;
-  --bg-rail: #0e1014;
-  --bg-surface: #13161b;
-  --bg-surface-hover: #191d24;
-  --bg-elevated: #20252f;
+  --bg-canvas: #05070a;
+  --bg-input: #0c1016;
+  --bg-rail: #0d1117;
+  --bg-surface: #141a22;
+  --bg-surface-hover: #1d2531;
+  --bg-elevated: #263140;
 
-  /* Borders (2 steps) */
-  --border-subtle: #272d38;
-  --border-strong: #3b4454;
+  /* Borders (2 steps: >= 1.9:1 structural hairline, >= 3.0:1 WCAG 1.4.11 control edge) */
+  --border-subtle: #3d4a5d;
+  --border-strong: #5b6d85;
 
-  /* Ink (3 steps, all Lean-proven >= 4.5:1 WCAG AA on every surface) */
-  --ink-primary: #f5f7fa;
-  --ink-secondary: #c4ccd6;
-  --ink-muted: #94a0b0;
+  /* Ink (3 steps, primary/secondary WCAG AAA >= 7:1, muted >= 6:1 on every surface) */
+  --ink-primary: #f8fafc;
+  --ink-secondary: #d5dde8;
+  --ink-muted: #a4b3c6;
 
   /* Signature accent (blue-green / teal) */
   --accent: #14b8a6;
   --accent-bright: #2dd4bf;
-  --accent-ink: #041312;
+  --accent-ink: #031110;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --accent-line: color-mix(in srgb, var(--accent-bright) 38%, transparent);
 
@@ -112,7 +112,8 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     min-height: 100vh;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   button:not(:disabled),

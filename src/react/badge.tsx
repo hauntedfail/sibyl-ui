@@ -11,11 +11,11 @@ import { cn } from "../utils/cn.js";
  * Default is `neutral`; semantic tint is reserved for genuine alerts/errors.
  */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium leading-4 whitespace-nowrap",
+  "inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-medium leading-4 whitespace-nowrap",
   {
     variants: {
       tone: {
-        neutral: "border-line bg-elevated text-ink-secondary",
+        neutral: "border-line-strong bg-elevated text-ink-secondary",
         accent: "border-accent-line bg-accent-soft text-accent-bright",
         warn: "border-warn-line bg-warn-soft text-warn",
         danger: "border-danger-line bg-danger-soft text-danger",
@@ -77,14 +77,14 @@ export function StatusDot({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs whitespace-nowrap",
+        "inline-flex items-center gap-2 text-sm whitespace-nowrap",
         DOT_TEXT[tone],
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", DOT_COLOR[tone])}
+        className={cn("h-2 w-2 shrink-0 rounded-full", DOT_COLOR[tone])}
       />
       {label !== undefined && <span>{label}</span>}
     </span>

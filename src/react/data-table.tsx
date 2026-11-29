@@ -12,7 +12,7 @@ export function DataTable({
 }) {
   return (
     <div className={cn("overflow-x-auto", className)}>
-      <table className={cn("w-full text-left text-sm", minWidthClass)}>
+      <table className={cn("w-full text-left text-sm leading-relaxed", minWidthClass)}>
         {children}
       </table>
     </div>
@@ -26,7 +26,7 @@ export function TableHead({
   return (
     <thead
       className={cn(
-        "border-b border-line text-xs font-medium text-ink-muted",
+        "border-b border-line bg-rail text-xs font-medium tracking-wide text-ink-secondary",
         className,
       )}
       {...props}
@@ -67,7 +67,7 @@ export function TableTh({
 }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className={cn("px-3.5 py-2 font-medium whitespace-nowrap", className)}
+      className={cn("px-4 py-3 font-medium whitespace-nowrap", className)}
       {...props}
     />
   );
@@ -79,7 +79,7 @@ export function TableTd({
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("px-3.5 py-2.5 align-middle", className)}
+      className={cn("px-4 py-3.5 align-middle text-sm", className)}
       {...props}
     />
   );
@@ -95,8 +95,8 @@ export function TableDetailRow({
   className?: string;
 }) {
   return (
-    <tr className="bg-rail/60">
-      <td colSpan={colSpan} className={cn("px-4 py-3.5", className)}>
+    <tr className="bg-rail">
+      <td colSpan={colSpan} className={cn("px-5 py-4", className)}>
         {children}
       </td>
     </tr>

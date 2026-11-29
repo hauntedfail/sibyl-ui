@@ -6,23 +6,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-45",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:border-line disabled:bg-rail disabled:text-ink-muted",
   {
     variants: {
       variant: {
         primary:
           "bg-accent text-accent-ink font-semibold hover:bg-accent-bright",
         secondary:
-          "border border-line bg-elevated text-ink hover:border-line-strong hover:bg-surface-hover",
+          "border border-line-strong bg-elevated text-ink hover:border-ink-muted hover:bg-surface-hover",
         ghost:
           "bg-transparent text-ink-secondary hover:bg-elevated hover:text-ink",
         danger:
           "border border-danger-line bg-danger-soft text-danger hover:border-danger hover:bg-danger/20",
       },
       size: {
-        sm: "h-8 gap-1.5 px-2.5 text-xs",
-        md: "h-9 gap-2 px-3.5 text-sm",
-        icon: "h-8 w-8 p-0",
+        sm: "h-9 gap-1.5 px-3 text-sm",
+        md: "h-10 gap-2 px-4 text-sm",
+        icon: "h-9 w-9 p-0",
       },
     },
     defaultVariants: {

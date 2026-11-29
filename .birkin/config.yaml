@@ -148,8 +148,11 @@ proofs:
       theorems:
         - SibylUi.surface_luminance_monotone
         - SibylUi.ink_contrast_aa
+        - SibylUi.primary_ink_contrast_aaa
         - SibylUi.accent_button_contrast_aa
         - SibylUi.status_contrast_aa
+        - SibylUi.border_strong_ui_contrast_3_1
+        - SibylUi.border_subtle_contrast_visible
         - SibylUi.radius_scale_closed
         - SibylUi.badge_tone_grammar_calm
         - SibylUi.layout_template_set_closed

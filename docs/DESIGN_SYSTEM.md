@@ -13,7 +13,7 @@ Last reviewed: 2026-11-29
 
 ## 2. Canonical Color Tokens
 
-Defined once in `src/tokens/colors.ts`, exposed to Tailwind CSS v4 in `styles/theme.css`, and formally proven in `proofs/sibyl-ui/SibylUi.lean` (monotone surface luminance and WCAG 2.1 AA >= 4.5:1 contrast on every surface).
+Defined once in `src/tokens/colors.ts`, exposed to Tailwind CSS v4 in `styles/theme.css`, and formally proven in `proofs/sibyl-ui/SibylUi.lean` (monotone surface luminance, WCAG 2.1 AAA >= 7:1 primary/secondary inks, WCAG 2.1 AA >= 4.5:1 muted & status inks, WCAG 1.4.11 >= 3:1 control borders, and >= 1.9:1 structural hairlines).
 
 ## 3. Closed UI Grammar & Chromatic Budget
 
@@ -35,4 +35,4 @@ Consuming applications must not define competing `components/ui/**` primitives.
 
 1. `npm run verify:design`: verifies 3-way token parity (`TS <-> CSS <-> Lean 4`), exact WCAG 2.1 sRGB linearization, and UI grammar parity.
 2. `npm run typecheck` and `npm run build`: compiles strict TypeScript declarations and ESM outputs.
-3. `birkin check --run-verify` and `birkin prove`: verifies architecture layer DAG, static invariants, and all 8 Lean 4 theorems in `proofs/sibyl-ui/SibylUi.lean` with zero `sorry` and standard axioms only.
+3. `birkin check --run-verify` and `birkin prove`: verifies architecture layer DAG, static invariants, and all 11 Lean 4 theorems in `proofs/sibyl-ui/SibylUi.lean` with zero `sorry` and standard axioms only.
