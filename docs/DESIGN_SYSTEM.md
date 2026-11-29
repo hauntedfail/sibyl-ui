@@ -20,6 +20,7 @@ Defined once in `src/tokens/colors.ts`, exposed to Tailwind CSS v4 in `styles/th
 - **Closed badge tones**: `neutral` (default), `accent`, `warn`, `danger`.
 - **Identity & severity**: use `IdentityLabel`, `OwnershipPair`, `SeverityLabel`, and `StatusDot` (plain monochrome typography + 6px status dot) rather than colored boxes.
 - **Chromatic budget**: at most `1` chromatic badge per table row, at most `2` total pills per table row, at most `4` KPIs per `KpiStrip`, and minimum readable font size `12px`.
+- **Self-hosted EN + JA + Mono typography**: `styles/theme.css` bundles `@fontsource-variable/inter`, `@fontsource/ibm-plex-sans-jp` (`400`, `500`, `600`, `700` to prevent synthetic CJK bolding), and `@fontsource-variable/jetbrains-mono`, including `"IBM Plex Sans JP"` fallback in both `--font-sans` and `--font-mono`. `:lang(ja)` enables `line-break: strict` and `text-autospace: normal`; proportional metrics (`font-feature-settings: "palt" 1`) and `word-break: auto-phrase` are restricted strictly to headings (`h1`–`h3`).
 
 ## 4. Layout Templates & Component Ownership
 

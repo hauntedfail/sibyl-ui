@@ -131,7 +131,23 @@ for (const [tsKey, leanKey] of [
   assert.equal(Number(tm[1]), Number(lm[1]), `Chromatic budget drift on ${tsKey}`);
 }
 
-// 4. Docs check
+// 4. Typography & Japanese typesetting parity
+for (const fontImport of [
+  "@fontsource-variable/inter",
+  "@fontsource/ibm-plex-sans-jp/400.css",
+  "@fontsource/ibm-plex-sans-jp/500.css",
+  "@fontsource/ibm-plex-sans-jp/600.css",
+  "@fontsource/ibm-plex-sans-jp/700.css",
+  "@fontsource-variable/jetbrains-mono",
+]) {
+  assert.ok(cssSrc.includes(fontImport), `styles/theme.css must import ${fontImport}`);
+}
+assert.match(cssSrc, /--font-sans:[^;]*IBM Plex Sans JP/, "--font-sans must include IBM Plex Sans JP");
+assert.match(cssSrc, /--font-mono:[^;]*IBM Plex Sans JP/, "--font-mono must include IBM Plex Sans JP fallback");
+assert.match(cssSrc, /line-break:\s*strict/, "styles/theme.css must enforce line-break: strict for Japanese");
+assert.match(cssSrc, /text-autospace:\s*normal/, "styles/theme.css must enforce text-autospace: normal for Japanese");
+
+// 5. Docs check
 assert.match(docSrc, /^Last reviewed:\s*\d{4}-\d{2}-\d{2}/m);
 for (const h of [
   "## 1. Visual Philosophy",
