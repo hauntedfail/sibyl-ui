@@ -4,7 +4,7 @@ export {
   DESIGN_RADII_PX,
   TOPOLOGY_PALETTE,
   type DesignColorKey,
-} from "./colors";
+} from "./colors.js";
 
 export {
   CALM_BADGE_TONES,
@@ -12,4 +12,4 @@ export {
   LAYOUT_TEMPLATES,
   type CalmBadgeTone,
   type LayoutTemplateName,
-} from "./grammar";
+} from "./grammar.js";

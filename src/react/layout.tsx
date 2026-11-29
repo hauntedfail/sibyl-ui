@@ -1,6 +1,6 @@
 import * as React from "react";
-import { Card, CardHeader, PageHeader } from "./primitives";
-import { cn } from "../utils/cn";
+import { Card, CardHeader, PageHeader } from "./primitives.js";
+import { cn } from "../utils/cn.js";
 
 /**
  * Approved Layout Template 1: Standard operator console page.

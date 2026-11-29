@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../utils/cn";
+import { cn } from "../utils/cn.js";
 
 export interface TabOption<T extends string> {
   value: T;

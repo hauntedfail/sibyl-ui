@@ -6,10 +6,10 @@ export {
   type BadgeProps,
   type BadgeTone,
   type StatusDotTone,
-} from "./badge";
-export { Button, type ButtonProps } from "./button";
-export { CodeBlock, type CodeBlockProps } from "./code-block";
-export { ConfirmDialog } from "./confirm-dialog";
+} from "./badge.js";
+export { Button, type ButtonProps } from "./button.js";
+export { CodeBlock, type CodeBlockProps } from "./code-block.js";
+export { ConfirmDialog } from "./confirm-dialog.js";
 export {
   DataTable,
   TableBody,
@@ -18,8 +18,8 @@ export {
   TableRow,
   TableTd,
   TableTh,
-} from "./data-table";
-export { DeleteButton, type DeleteButtonProps } from "./delete-button";
+} from "./data-table.js";
+export { DeleteButton, type DeleteButtonProps } from "./delete-button.js";
 export {
   Dialog,
   DialogBody,
@@ -30,7 +30,7 @@ export {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "./dialog";
+} from "./dialog.js";
 export {
   IdentityLabel,
   OwnershipPair,
@@ -38,27 +38,27 @@ export {
   type IdentityInfo,
   type IdentityKind,
   type SeverityLevel,
-} from "./identity";
+} from "./identity.js";
 export {
   CanvasPage,
   ConsolePage,
   DataPanel,
   KpiStrip,
   PortalPage,
-} from "./layout";
+} from "./layout.js";
 export {
   InlineMeter,
   UsageMeter,
   quotaTone,
   type MeterTone,
-} from "./meter";
+} from "./meter.js";
 export {
   Popover,
   PopoverAnchor,
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
-} from "./popover";
+} from "./popover.js";
 export {
   Card,
   CardBody,
@@ -75,12 +75,12 @@ export {
   TEXTAREA_CLASS,
   Textarea,
   type StatCardTone,
-} from "./primitives";
+} from "./primitives.js";
 export {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./select";
-export { TabsBar, type TabOption } from "./tabs";
+} from "./select.js";
+export { TabsBar, type TabOption } from "./tabs.js";

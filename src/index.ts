@@ -1,3 +1,3 @@
-export * from "./tokens";
-export * from "./react";
-export { cn } from "./utils/cn";
+export * from "./tokens/index.js";
+export * from "./react/index.js";
+export { cn } from "./utils/cn.js";

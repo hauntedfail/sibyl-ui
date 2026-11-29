@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { CalmBadgeTone } from "../tokens/grammar";
-import { cn } from "../utils/cn";
+import type { CalmBadgeTone } from "../tokens/grammar.js";
+import { cn } from "../utils/cn.js";
 
 /**
  * Calm monochrome-first Badge.

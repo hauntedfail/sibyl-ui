@@ -4,8 +4,8 @@ import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Highlight, type PrismTheme } from "prism-react-renderer";
-import { DESIGN_COLORS } from "../tokens/colors";
-import { cn } from "../utils/cn";
+import { DESIGN_COLORS } from "../tokens/colors.js";
+import { cn } from "../utils/cn.js";
 
 const PRISM_THEME: PrismTheme = {
   plain: {

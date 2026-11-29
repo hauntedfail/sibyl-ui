@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Cpu, Orbit, ShieldCheck, Terminal, User } from "lucide-react";
-import { StatusDot, type StatusDotTone } from "./badge";
-import { cn } from "../utils/cn";
+import { StatusDot, type StatusDotTone } from "./badge.js";
+import { cn } from "../utils/cn.js";
 
 export type IdentityKind =
   | "owner"

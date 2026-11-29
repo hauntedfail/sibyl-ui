@@ -3,9 +3,9 @@
 import * as React from "react";
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
-import { Button } from "./button";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
-import { cn } from "../utils/cn";
+import { Button } from "./button.js";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
+import { cn } from "../utils/cn.js";
 
 export interface DeleteButtonProps {
   size?: "sm" | "md";

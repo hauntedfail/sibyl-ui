@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AlertTriangle } from "lucide-react";
-import { Button } from "./button";
+import { Button } from "./button.js";
 import {
   Dialog,
   DialogBody,
@@ -11,7 +11,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./dialog";
+} from "./dialog.js";
 
 export function ConfirmDialog({
   open,
