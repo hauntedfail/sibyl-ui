@@ -70,7 +70,7 @@ export function StatusDot({
     <span
       data-sibyl-status={tone}
       className={cn(
-        "inline-flex items-center text-xs font-medium whitespace-nowrap",
+        "inline-flex items-center text-[13px] font-medium whitespace-nowrap",
         STATUS_TEXT[tone],
         className,
       )}

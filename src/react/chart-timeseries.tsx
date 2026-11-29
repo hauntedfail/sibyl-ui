@@ -157,7 +157,7 @@ export function TimeSeriesChart({
               <span key={item.key} className="inline-flex items-center gap-1.5 text-xs text-ink-secondary">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full"
+                  className="h-2 w-2 shrink-0 rounded-xs"
                   style={{ backgroundColor: item.color ?? chartSeriesColor(idx) }}
                 />
                 <span className="max-w-[110px] truncate">{item.label}</span>
