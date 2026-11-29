@@ -86,7 +86,7 @@ export function RankedBarChart({
                 {item.color && (
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full"
+                    className="h-2 w-2 shrink-0 rounded-xs"
                     style={{ backgroundColor: item.color }}
                   />
                 )}
@@ -307,7 +307,7 @@ export function DonutBreakdownChart({
               onClick={() => toggleSelect(s.key)}
               aria-pressed={interactive ? isSelected : undefined}
               className={cn(
-                "flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
+                "flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright",
                 interactive ? "cursor-pointer" : "cursor-default",
                 isSelected
                   ? "bg-elevated ring-1 ring-line-strong"
@@ -319,7 +319,7 @@ export function DonutBreakdownChart({
               <div className="flex min-w-0 items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  className="h-2 w-2 shrink-0 rounded-xs"
                   style={{ backgroundColor: s.color }}
                 />
                 <span className="truncate font-medium text-ink">{s.label}</span>

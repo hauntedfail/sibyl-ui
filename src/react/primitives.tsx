@@ -121,7 +121,7 @@ export function StatCard({
     <>
       <div className="flex items-center gap-1.5 text-ink-muted">
         {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-        <span className="text-xs font-medium">{label}</span>
+        <span className="text-[13px] font-medium">{label}</span>
       </div>
       <div
         data-sibyl-stat-value="true"
