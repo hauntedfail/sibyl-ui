@@ -11,11 +11,11 @@ import { cn } from "../utils/cn.js";
  * Default is `neutral`; semantic tint is reserved for genuine alerts/errors.
  */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-medium leading-4 whitespace-nowrap",
+  "inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs font-medium leading-4 whitespace-nowrap",
   {
     variants: {
       tone: {
-        neutral: "border-line-strong bg-elevated text-ink-secondary",
+        neutral: "border-line bg-rail text-ink-secondary",
         accent: "border-accent-line bg-accent-soft text-accent-bright",
         warn: "border-warn-line bg-warn-soft text-warn",
         danger: "border-danger-line bg-danger-soft text-danger",
@@ -45,25 +45,17 @@ export function Badge({ className, tone = "neutral", ...props }: BadgeProps) {
 
 export type StatusDotTone = "neutral" | "ok" | "accent" | "warn" | "danger";
 
-const DOT_COLOR: Record<StatusDotTone, string> = {
-  neutral: "bg-ink-muted",
-  ok: "bg-ok",
-  accent: "bg-accent-bright",
-  warn: "bg-warn",
-  danger: "bg-danger",
-};
-
-const DOT_TEXT: Record<StatusDotTone, string> = {
+const STATUS_TEXT: Record<StatusDotTone, string> = {
   neutral: "text-ink-muted",
   ok: "text-ink-secondary",
-  accent: "text-ink",
+  accent: "text-accent-bright",
   warn: "text-warn",
   danger: "text-danger",
 };
 
 /**
- * Restrained inline status indicator (6px dot + plain text) preferred over
- * filled rainbow pills in dense tables and metadata rows.
+ * Restrained inline typographic status indicator — plain semantic text with
+ * zero decorative circle dots or pill chrome.
  */
 export function StatusDot({
   tone = "neutral",
@@ -76,16 +68,13 @@ export function StatusDot({
 }) {
   return (
     <span
+      data-sibyl-status={tone}
       className={cn(
-        "inline-flex items-center gap-2 text-sm whitespace-nowrap",
-        DOT_TEXT[tone],
+        "inline-flex items-center text-xs font-medium whitespace-nowrap",
+        STATUS_TEXT[tone],
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn("h-2 w-2 shrink-0 rounded-full", DOT_COLOR[tone])}
-      />
       {label !== undefined && <span>{label}</span>}
     </span>
   );

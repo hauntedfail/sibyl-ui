@@ -27,7 +27,7 @@ export function ConsolePage({
   return (
     <div
       data-sibyl-template="ConsolePage"
-      className={cn("sibyl-enter space-y-7", className)}
+      className={cn("sibyl-enter space-y-4", className)}
     >
       <PageHeader title={title} description={description} actions={actions} />
       {notice}
@@ -55,7 +55,7 @@ export function PortalPage({
   return (
     <div
       data-sibyl-template="PortalPage"
-      className={cn("sibyl-enter mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-6", className)}
+      className={cn("sibyl-enter mx-auto w-full max-w-5xl space-y-4 px-4 py-5 sm:px-6", className)}
     >
       {header}
       {notice}
@@ -114,7 +114,7 @@ export function KpiStrip({
     <div
       data-sibyl-kpi-strip={columns}
       className={cn(
-        "grid divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface sm:divide-y-0",
+        "grid divide-y divide-line overflow-hidden rounded-md border border-line bg-surface sm:divide-y-0",
         colClass,
         className,
       )}
@@ -136,7 +136,7 @@ export function FilterToolbar({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2", className)}>
       {children}
     </div>
   );
@@ -166,11 +166,11 @@ export function DataPanel({
 }) {
   return (
     <Card className={cn("overflow-hidden", className)}>
-      <CardHeader className="gap-x-4 gap-y-2.5 px-5 py-4">
+      <CardHeader className="gap-x-3 gap-y-2 px-4 py-2.5">
         <div className="min-w-0 space-y-0.5">
-          <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-2">
             {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-            <h2 className="truncate text-sm font-semibold tracking-tight text-ink">
+            <h2 className="text-sm font-medium tracking-tight text-ink">
               {title}
             </h2>
             {meta !== undefined && (
@@ -180,7 +180,7 @@ export function DataPanel({
             )}
           </div>
           {subtitle && (
-            <p className="truncate text-xs text-ink-muted">{subtitle}</p>
+            <p className="text-xs text-ink-muted">{subtitle}</p>
           )}
         </div>
         {actions && (
