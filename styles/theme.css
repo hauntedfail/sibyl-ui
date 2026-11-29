@@ -1,0 +1,152 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Canonical surface hierarchy (monotone increasing luminance, Lean 4 proven) */
+  --bg-canvas: #090b0d;
+  --bg-input: #0b0e11;
+  --bg-rail: #0d1014;
+  --bg-surface: #12161b;
+  --bg-surface-hover: #171c22;
+  --bg-elevated: #1c222a;
+
+  /* Borders (2 steps) */
+  --border-subtle: #222a33;
+  --border-strong: #323e4b;
+
+  /* Ink (3 steps, all Lean-proven >= 4.5:1 WCAG AA on every surface) */
+  --ink-primary: #eef2f5;
+  --ink-secondary: #b4c0ca;
+  --ink-muted: #91a0ad;
+
+  /* Signature accent (blue-green / teal) */
+  --accent: #14b8a6;
+  --accent-bright: #2dd4bf;
+  --accent-ink: #041312;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent-bright) 38%, transparent);
+
+  /* Semantic status (state-only; never decorative tag chrome) */
+  --status-ok: #34d399;
+  --status-ok-soft: color-mix(in srgb, var(--status-ok) 12%, transparent);
+  --status-ok-line: color-mix(in srgb, var(--status-ok) 34%, transparent);
+
+  --status-info: #38bdf8;
+  --status-info-soft: color-mix(in srgb, var(--status-info) 12%, transparent);
+  --status-info-line: color-mix(in srgb, var(--status-info) 34%, transparent);
+
+  --status-warn: #fbbf24;
+  --status-warn-soft: color-mix(in srgb, var(--status-warn) 12%, transparent);
+  --status-warn-line: color-mix(in srgb, var(--status-warn) 34%, transparent);
+
+  --status-danger: #fb7185;
+  --status-danger-ink: #fff1f2;
+  --status-danger-soft: color-mix(in srgb, var(--status-danger) 12%, transparent);
+  --status-danger-line: color-mix(in srgb, var(--status-danger) 36%, transparent);
+
+  --scrim: rgba(4, 6, 8, 0.76);
+  --radius-control: 0.375rem;
+  --radius-panel: 0.5rem;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-input: var(--bg-input);
+  --color-rail: var(--bg-rail);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-elevated: var(--bg-elevated);
+
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+
+  --color-ok: var(--status-ok);
+  --color-ok-soft: var(--status-ok-soft);
+  --color-ok-line: var(--status-ok-line);
+
+  --color-info: var(--status-info);
+  --color-info-soft: var(--status-info-soft);
+  --color-info-line: var(--status-info-line);
+
+  --color-warn: var(--status-warn);
+  --color-warn-soft: var(--status-warn-soft);
+  --color-warn-line: var(--status-warn-line);
+
+  --color-danger: var(--status-danger);
+  --color-danger-ink: var(--status-danger-ink);
+  --color-danger-soft: var(--status-danger-soft);
+  --color-danger-line: var(--status-danger-line);
+
+  --color-scrim: var(--scrim);
+
+  --font-sans: "Inter Variable", "Inter", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}

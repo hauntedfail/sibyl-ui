@@ -1,0 +1,156 @@
+# Birkin Project Specification (.birkin/config.yaml)
+version: 1
+
+project:
+  name: sibyl-ui
+  languages:
+    - typescript
+  exclude_globs:
+    - ".git/**"
+    - "**/.git/**"
+    - "node_modules/**"
+    - "dist/**"
+    - "**/.birkin/ledger/**"
+    - "proofs/**/.lake/**"
+
+orientation:
+  entry_docs:
+    - AGENTS.md
+  max_entry_doc_lines: 100
+  verify_markdown_links: true
+  required_docs:
+    - README.md
+    - docs/DESIGN_SYSTEM.md
+  require_committed_spec: true
+  max_review_age_days: 90
+
+architecture:
+  max_file_lines: 350
+  file_line_exemptions: []
+  layers:
+    - name: tokens
+      paths:
+        - "src/tokens/**"
+        - "src/utils/**"
+      allowed_dependencies: []
+      remediation: "Token and utility modules must remain framework-agnostic with zero React imports."
+    - name: react
+      paths:
+        - "src/react/**"
+      allowed_dependencies:
+        - tokens
+      remediation: "React UI components may depend only on tokens/utils and sibling react primitives."
+    - name: entry
+      paths:
+        - "src/index.ts"
+      allowed_dependencies:
+        - tokens
+        - react
+      remediation: "Package entry point re-exports tokens and react layers only."
+  forbidden_imports:
+    - id: no-next-lockin
+      from_globs:
+        - "src/**"
+      forbid_patterns:
+        - "next/*"
+        - "next"
+      message: "sibyl-ui must remain framework-independent of Next.js so any React app can consume it."
+      remediation: "Accept optional linkComponent props instead of importing next/link."
+    - id: no-motion-gimmicks
+      from_globs:
+        - "src/**"
+      forbid_patterns:
+        - "motion/*"
+        - "motion"
+        - "framer-motion"
+      message: "motion/react and framer-motion are banned; use crisp CSS transitions."
+      remediation: "Use Tailwind CSS transition-colors or transition-[opacity,transform]."
+
+verify:
+  commands:
+    - name: design-system
+      cmd: "npm run verify:design"
+      kind: test
+      timeout_seconds: 60
+    - name: typecheck
+      cmd: "npm run typecheck"
+      kind: typecheck
+      timeout_seconds: 60
+    - name: build
+      cmd: "npm run build"
+      kind: build
+      timeout_seconds: 60
+  check_ci_parity: false
+
+invariants:
+  forbid_secrets: true
+  english_prose_only: false
+  forbid_debug_leftovers: true
+  custom_regex_rules:
+    - id: no-hardcoded-hex-in-tsx
+      globs:
+        - "src/react/**/*.tsx"
+      pattern: "#[0-9a-fA-F]{3,8}\\b"
+      severity: error
+      message: "Hardcoded hex colors in TSX break single-source design tokens."
+      remediation: "Use semantic Tailwind token utilities or DESIGN_COLORS from src/tokens/colors.ts."
+      examples_pass:
+        - "<div className=\"rounded-lg border border-line bg-surface text-ink\" />"
+      examples_fail:
+        - "<div className=\"bg-[#12161b] text-[#eef2f5]\" />"
+    - id: no-raw-tailwind-palette-classes
+      globs:
+        - "src/react/**/*.tsx"
+      pattern: "\\b(?:bg|text|border|ring|from|to|via)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\\b"
+      severity: error
+      message: "Raw Tailwind color scales break token governance."
+      remediation: "Use semantic Sibyl UI token utilities only."
+      examples_pass:
+        - "<span className=\"text-ink-secondary bg-elevated border-line\" />"
+      examples_fail:
+        - "<span className=\"text-sky-400 bg-slate-900 border-emerald-500\" />"
+    - id: no-browser-native-dialogs
+      globs:
+        - "src/**/*.{ts,tsx}"
+      pattern: "\\b(?:window\\.)?(?:confirm|alert|prompt)\\s*\\("
+      severity: error
+      message: "Browser-native dialogs are unconditionally forbidden."
+      remediation: "Use ConfirmDialog or DeleteButton popover."
+      examples_pass:
+        - "<ConfirmDialog open={open} onOpenChange={setOpen} title=\"Delete\" description=\"Confirm\" onConfirm={fn} />"
+      examples_fail:
+        - "if (window.confirm(\"Delete?\")) fn();"
+    - id: no-vps-alias-exposure
+      globs:
+        - "src/**"
+        - "docs/**"
+        - "README.md"
+        - "AGENTS.md"
+      pattern: "(?i)btcvps"
+      severity: error
+      message: "Internal host aliases must never appear in sibyl-ui."
+      remediation: "Use product or role names only."
+      examples_pass:
+        - "Standalone UI framework for Sibyl web applications."
+      examples_fail:
+        - "Standalone UI framework for btcvps applications."
+
+proofs:
+  timeout_seconds: 120
+  require_zero_sorry: true
+  require_standard_axioms_only: true
+  prove_architecture: true
+  lean_projects:
+    - name: sibyl-ui
+      dir: proofs/sibyl-ui
+      modules:
+        - SibylUi
+      theorems:
+        - SibylUi.surface_luminance_monotone
+        - SibylUi.ink_contrast_aa
+        - SibylUi.accent_button_contrast_aa
+        - SibylUi.status_contrast_aa
+        - SibylUi.radius_scale_closed
+        - SibylUi.badge_tone_grammar_calm
+        - SibylUi.layout_template_set_closed
+        - SibylUi.chromatic_density_budget_sound

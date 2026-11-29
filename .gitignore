@@ -1,0 +1,6 @@
+node_modules/
+dist/
+proofs/**/.lake/
+.birkin/ledger/
+.DS_Store
+*.tsbuildinfo

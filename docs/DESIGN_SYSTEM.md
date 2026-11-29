@@ -1,0 +1,38 @@
+# Sibyl UI Design System (`@hauntedfail/sibyl-ui`)
+
+Last reviewed: 2026-11-29
+
+`@hauntedfail/sibyl-ui` is the standalone UI framework for Sibyl web applications. Centralizing tokens, layout templates, calm monochrome-first primitives, and Lean 4 formal proofs into a dedicated package enforces cross-application uniformity at the physical dependency boundary rather than via prose guidelines.
+
+## 1. Visual Philosophy
+
+- **Restrained obsidian operator console**: dark-first monochrome surfaces with a single blue-green accent (`accent` / `accent-bright`).
+- **State carries color, chrome does not**: default tags, identity labels, and meters are monochrome (`neutral`). Semantic tint (`warn`, `danger`) appears strictly on genuine thresholds, cautions, or faults.
+- **Zero rainbow tag soup**: colorful identity pills (`teal`, `emerald`, `sky`, `amber`, `rose`, `ok`, `info` badge variants) are physically excluded from the component library.
+- **Quiet density**: predictable tabular alignment (`tabular-nums`), expandable table rows over stacked cards, and zero manual refresh clutter.
+
+## 2. Canonical Color Tokens
+
+Defined once in `src/tokens/colors.ts`, exposed to Tailwind CSS v4 in `styles/theme.css`, and formally proven in `proofs/sibyl-ui/SibylUi.lean` (monotone surface luminance and WCAG 2.1 AA >= 4.5:1 contrast on every surface).
+
+## 3. Closed UI Grammar & Chromatic Budget
+
+- **Closed badge tones**: `neutral` (default), `accent`, `warn`, `danger`.
+- **Identity & severity**: use `IdentityLabel`, `OwnershipPair`, `SeverityLabel`, and `StatusDot` (plain monochrome typography + 6px status dot) rather than colored boxes.
+- **Chromatic budget**: at most `1` chromatic badge per table row, at most `2` total pills per table row, at most `4` KPIs per `KpiStrip`, and minimum readable font size `12px`.
+
+## 4. Layout Templates & Component Ownership
+
+Every consuming application composes pages exclusively from the closed layout template set:
+
+- `ConsolePage`: standard operator console page (`PageHeader` + optional `InlineNotice`, `KpiStrip`, toolbar, and `DataPanel` / table content).
+- `PortalPage`: self-service portal surface.
+- `CanvasPage`: interactive graph/topology workspace.
+
+Consuming applications must not define competing `components/ui/**` primitives.
+
+## 5. Verification Gates
+
+1. `npm run verify:design`: verifies 3-way token parity (`TS <-> CSS <-> Lean 4`), exact WCAG 2.1 sRGB linearization, and UI grammar parity.
+2. `npm run typecheck` and `npm run build`: compiles strict TypeScript declarations and ESM outputs.
+3. `birkin check --run-verify` and `birkin prove`: verifies architecture layer DAG, static invariants, and all 8 Lean 4 theorems in `proofs/sibyl-ui/SibylUi.lean` with zero `sorry` and standard axioms only.
