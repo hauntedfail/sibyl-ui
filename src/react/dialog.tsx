@@ -19,7 +19,7 @@ export function DialogContent({
       <DialogPrimitive.Overlay className="sibyl-dialog-overlay fixed inset-0 z-50 bg-scrim" />
       <DialogPrimitive.Content
         className={cn(
-          "sibyl-dialog-content fixed left-1/2 top-1/2 z-50 flex max-h-[88vh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-md border border-line-strong bg-surface text-ink shadow-2xl focus:outline-none",
+          "sibyl-dialog-content fixed inset-0 z-50 m-auto flex h-fit max-h-[88vh] w-[calc(100vw-2rem)] max-w-lg flex-col overflow-hidden rounded-md border border-line-strong bg-surface text-ink shadow-2xl focus:outline-none",
           className,
         )}
         {...props}
