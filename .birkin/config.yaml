@@ -68,6 +68,10 @@ architecture:
 
 verify:
   commands:
+    - name: lean-proofs
+      cmd: "cd proofs/sibyl-ui && lake build"
+      kind: test
+      timeout_seconds: 120
     - name: design-system
       cmd: "npm run verify:design"
       kind: test
@@ -80,7 +84,7 @@ verify:
       cmd: "npm run build"
       kind: build
       timeout_seconds: 60
-  check_ci_parity: false
+  check_ci_parity: true
 
 invariants:
   forbid_secrets: true

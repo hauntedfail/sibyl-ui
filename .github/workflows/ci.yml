@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Install elan (Lean 4)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < proofs/sibyl-ui/lean-toolchain)"
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < proofs/sibyl-ui/lean-toolchain)"
+      - name: Build Lean 4 proofs
+        run: cd proofs/sibyl-ui && lake build
+      - name: Verify design system parity
+        run: npm run verify:design
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build package
+        run: npm run build
