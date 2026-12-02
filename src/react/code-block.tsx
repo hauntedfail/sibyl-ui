@@ -72,14 +72,15 @@ export const CodeBlock = React.memo(function CodeBlock({
     <div
       data-slot="code-block"
       className={cn(
+        "min-w-0 max-w-full",
         showFrame && "overflow-hidden rounded-lg border border-line bg-input",
         className,
       )}
       {...props}
     >
       {showFrame && showHeader && (
-        <div className="flex items-center justify-between gap-2 border-b border-line bg-rail px-3.5 py-2">
-          <span className="truncate font-mono text-xs text-ink-muted">
+        <div className="flex min-w-0 items-center justify-between gap-2 border-b border-line bg-rail px-3.5 py-2">
+          <span className="min-w-0 truncate font-mono text-xs text-ink-muted">
             {filename || language}
           </span>
           {showCopyButton && (

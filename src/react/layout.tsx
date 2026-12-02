@@ -27,7 +27,7 @@ export function ConsolePage({
   return (
     <div
       data-sibyl-template="ConsolePage"
-      className={cn("sibyl-enter space-y-4", className)}
+      className={cn("sibyl-enter min-w-0 space-y-4", className)}
     >
       <PageHeader title={title} description={description} actions={actions} />
       {notice}
@@ -55,7 +55,7 @@ export function PortalPage({
   return (
     <div
       data-sibyl-template="PortalPage"
-      className={cn("sibyl-enter mx-auto w-full max-w-5xl space-y-4 px-4 py-5 sm:px-6", className)}
+      className={cn("sibyl-enter mx-auto w-full min-w-0 max-w-5xl space-y-4 px-4 py-5 sm:px-6", className)}
     >
       {header}
       {notice}
@@ -83,7 +83,7 @@ export function CanvasPage({
   className?: string;
 }) {
   return (
-    <div data-sibyl-template="CanvasPage" className={cn("space-y-4", className)}>
+    <div data-sibyl-template="CanvasPage" className={cn("min-w-0 space-y-4", className)}>
       <PageHeader title={title} description={description} actions={actions} />
       {toolbar}
       {children}
@@ -106,15 +106,15 @@ export function KpiStrip({
 }) {
   const colClass =
     columns === 2
-      ? "sm:grid-cols-2 sm:divide-x"
+      ? "sm:grid-cols-2 sm:divide-x sm:divide-y-0"
       : columns === 3
-        ? "sm:grid-cols-3 sm:divide-x"
-        : "sm:grid-cols-2 lg:grid-cols-4 lg:divide-x";
+        ? "sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        : "sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0";
   return (
     <div
       data-sibyl-kpi-strip={columns}
       className={cn(
-        "grid divide-y divide-line overflow-hidden rounded-md border border-line bg-surface sm:divide-y-0",
+        "grid min-w-0 grid-cols-1 divide-y divide-line overflow-hidden rounded-md border border-line bg-surface",
         colClass,
         className,
       )}
@@ -136,7 +136,7 @@ export function FilterToolbar({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
       {children}
     </div>
   );
@@ -165,12 +165,12 @@ export function DataPanel({
   className?: string;
 }) {
   return (
-    <Card className={cn("overflow-hidden", className)}>
+    <Card className={cn("min-w-0 overflow-hidden", className)}>
       <CardHeader className="gap-x-3 gap-y-2 px-4 py-2.5">
-        <div className="min-w-0 space-y-0.5">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
             {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-            <h2 className="text-sm font-medium tracking-tight text-ink">
+            <h2 className="min-w-0 break-words [overflow-wrap:anywhere] text-sm font-medium tracking-tight text-ink">
               {title}
             </h2>
             {meta !== undefined && (
@@ -180,11 +180,11 @@ export function DataPanel({
             )}
           </div>
           {subtitle && (
-            <p className="text-xs text-ink-muted">{subtitle}</p>
+            <p className="break-words [overflow-wrap:anywhere] text-xs text-ink-muted">{subtitle}</p>
           )}
         </div>
         {actions && (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
             {actions}
           </div>
         )}

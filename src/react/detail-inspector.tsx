@@ -26,7 +26,7 @@ export const SplitDetailLayout = React.memo(function SplitDetailLayout({
   className,
 }: SplitDetailLayoutProps) {
   return (
-    <div className={cn("flex items-start gap-6", className)}>
+    <div className={cn("flex min-w-0 items-start lg:gap-6", className)}>
       <div className="min-w-0 flex-1">{children}</div>
       {inspector}
     </div>
@@ -74,9 +74,11 @@ export const DetailInspector = React.memo(function DetailInspector({
         aria-label={ariaLabel}
         className="hidden lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100vh-3rem)] lg:w-[380px] xl:w-[400px] lg:shrink-0 lg:flex-col lg:overflow-hidden lg:rounded-lg lg:border lg:border-line lg:bg-surface"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <div className="min-w-0">
-            <div className="text-sm font-semibold text-ink">{title}</div>
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <div className="line-clamp-2 break-words [overflow-wrap:anywhere] text-sm font-semibold text-ink">
+              {title}
+            </div>
             {subtitle && (
               <div
                 className={cn(
@@ -98,9 +100,9 @@ export const DetailInspector = React.memo(function DetailInspector({
             <X className="h-4 w-4" />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto p-4">{children}</div>
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-4">{children}</div>
         {footer && (
-          <div className="border-t border-line bg-rail px-4 py-3">{footer}</div>
+          <div className="shrink-0 border-t border-line bg-rail px-4 py-3">{footer}</div>
         )}
       </aside>
 
@@ -108,11 +110,11 @@ export const DetailInspector = React.memo(function DetailInspector({
         <Dialog open={mobileOpen} onOpenChange={(next) => !next && onClose()}>
           <DialogContent className="max-w-lg">
             <DialogHeader>
-              <DialogTitle className="pr-6 leading-snug">
+              <DialogTitle className="line-clamp-2 leading-snug">
                 {mobileTitle ?? title}
               </DialogTitle>
               {(mobileDescription ?? subtitle) && (
-                <DialogDescription>
+                <DialogDescription className="truncate">
                   {mobileDescription ?? subtitle}
                 </DialogDescription>
               )}

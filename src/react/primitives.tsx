@@ -7,7 +7,7 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("rounded-md border border-line bg-surface", className)}
+      className={cn("min-w-0 rounded-md border border-line bg-surface", className)}
       {...props}
     />
   );
@@ -20,7 +20,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2.5 border-b border-line px-4 py-2.5",
+        "flex min-w-0 flex-wrap items-center justify-between gap-2.5 border-b border-line px-4 py-2.5",
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ export function CardBody({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-4", className)} {...props} />;
+  return <div className={cn("min-w-0 p-4", className)} {...props} />;
 }
 
 export function PageHeader({
@@ -45,17 +45,19 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
-      <div className="min-w-0">
-        <h1 className="text-lg font-semibold tracking-tight text-ink">
+    <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
+      <div className="min-w-0 flex-1">
+        <h1 className="break-words [overflow-wrap:anywhere] text-lg font-semibold tracking-tight text-ink">
           {title}
         </h1>
         {description && (
-          <p className="mt-0.5 text-sm leading-snug text-ink-secondary">{description}</p>
+          <p className="mt-0.5 break-words [overflow-wrap:anywhere] text-sm leading-snug text-ink-secondary">
+            {description}
+          </p>
         )}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2">{actions}</div>
+        <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>
       )}
     </div>
   );
@@ -119,14 +121,14 @@ export const StatCard = React.memo(function StatCard({
 
   const body = (
     <>
-      <div className="flex items-center gap-1.5 text-ink-muted">
+      <div className="flex min-w-0 items-center gap-1.5 text-ink-muted">
         {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-        <span className="text-[13px] font-medium">{label}</span>
+        <span className="min-w-0 truncate text-[13px] font-medium">{label}</span>
       </div>
       <div
         data-sibyl-stat-value="true"
         className={cn(
-          "mt-1 break-words text-base font-semibold leading-snug tracking-tight sm:text-lg",
+          "mt-1 break-words [overflow-wrap:anywhere] text-base font-semibold leading-snug tracking-tight sm:text-lg",
           mono && "font-mono tabular-nums",
           valueClass,
         )}
@@ -134,7 +136,7 @@ export const StatCard = React.memo(function StatCard({
         {value}
       </div>
       {sub && (
-        <div className="mt-0.5 break-words text-xs leading-snug text-ink-muted">
+        <div className="mt-0.5 break-words [overflow-wrap:anywhere] text-xs leading-snug text-ink-muted">
           {sub}
         </div>
       )}
@@ -143,7 +145,7 @@ export const StatCard = React.memo(function StatCard({
 
   if (href) {
     const linkClass =
-      "block px-3.5 py-2.5 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-bright";
+      "block min-w-0 overflow-hidden px-3.5 py-2.5 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-bright";
     if (linkComponent) {
       const LinkComp = linkComponent;
       return (
@@ -159,7 +161,7 @@ export const StatCard = React.memo(function StatCard({
     );
   }
 
-  return <div className="px-3.5 py-2.5">{body}</div>;
+  return <div className="min-w-0 overflow-hidden px-3.5 py-2.5">{body}</div>;
 });
 
 export const INPUT_CLASS =
@@ -264,7 +266,7 @@ export const InlineNotice = React.memo(function InlineNotice({
     <div
       role={tone === "danger" || tone === "err" ? "alert" : "status"}
       className={cn(
-        "rounded-lg border px-4 py-2.5 text-sm",
+        "min-w-0 break-words [overflow-wrap:anywhere] rounded-lg border px-4 py-2.5 text-sm",
         onDismiss && "flex items-center justify-between gap-3",
         toneCls,
         className,
@@ -296,14 +298,16 @@ export const EmptyState = React.memo(function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("px-4 py-10 text-center", className)}>
-      <p className="text-sm font-medium text-ink-secondary">{title}</p>
+    <div className={cn("min-w-0 px-4 py-10 text-center", className)}>
+      <p className="break-words [overflow-wrap:anywhere] text-sm font-medium text-ink-secondary">
+        {title}
+      </p>
       {description && (
-        <p className="mx-auto mt-1 max-w-md text-xs text-ink-muted">
+        <p className="mx-auto mt-1 max-w-md break-words [overflow-wrap:anywhere] text-xs text-ink-muted">
           {description}
         </p>
       )}
-      {action && <div className="mt-4 flex justify-center">{action}</div>}
+      {action && <div className="mt-4 flex flex-wrap justify-center">{action}</div>}
     </div>
   );
 });

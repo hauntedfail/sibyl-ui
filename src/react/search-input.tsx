@@ -23,7 +23,7 @@ export const SearchInput = React.memo(function SearchInput({
   inputClassName,
 }: SearchInputProps) {
   return (
-    <div className={cn("relative min-w-0 flex-1 basis-52", className)}>
+    <div className={cn("relative w-full min-w-0 sm:w-auto sm:flex-1 sm:basis-52", className)}>
       <Search
         className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted"
         aria-hidden="true"

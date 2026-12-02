@@ -42,7 +42,7 @@ export function DialogHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("border-b border-line px-4 py-3 pr-11", className)}
+      className={cn("shrink-0 border-b border-line px-4 py-3 pr-11", className)}
       {...props}
     />
   );
@@ -54,7 +54,10 @@ export function DialogTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("text-sm font-semibold text-ink sm:text-base", className)}
+      className={cn(
+        "min-w-0 break-words [overflow-wrap:anywhere] text-sm font-semibold text-ink sm:text-base",
+        className,
+      )}
       {...props}
     />
   );
@@ -66,7 +69,10 @@ export function DialogDescription({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn("mt-0.5 text-xs text-ink-muted", className)}
+      className={cn(
+        "mt-0.5 break-words [overflow-wrap:anywhere] text-xs text-ink-muted",
+        className,
+      )}
       {...props}
     />
   );
@@ -77,7 +83,10 @@ export function DialogBody({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("overflow-y-auto p-4", className)} {...props} />
+    <div
+      className={cn("min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-4", className)}
+      {...props}
+    />
   );
 }
 
@@ -88,7 +97,7 @@ export function DialogFooter({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-end gap-2 border-t border-line bg-rail px-4 py-2.5",
+        "flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-rail px-4 py-2.5",
         className,
       )}
       {...props}

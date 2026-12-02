@@ -40,17 +40,19 @@ export function ConfirmDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-start gap-2">
             {tone !== "primary" && (
               <AlertTriangle
                 className={
                   tone === "danger"
-                    ? "h-4 w-4 shrink-0 text-danger"
-                    : "h-4 w-4 shrink-0 text-warn"
+                    ? "mt-0.5 h-4 w-4 shrink-0 text-danger"
+                    : "mt-0.5 h-4 w-4 shrink-0 text-warn"
                 }
               />
             )}
-            <span>{title}</span>
+            <span className="min-w-0 line-clamp-3 break-words [overflow-wrap:anywhere]">
+              {title}
+            </span>
           </DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>

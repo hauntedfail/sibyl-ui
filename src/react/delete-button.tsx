@@ -67,10 +67,14 @@ export function DeleteButton({
           <Trash2 className="h-3.5 w-3.5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-60 p-3">
+      <PopoverContent align="end" className="w-60 max-w-[calc(100vw-1.5rem)] p-3">
         <div className="space-y-2.5">
-          <div className="text-xs font-semibold text-ink">{ariaLabel}</div>
-          <p className="text-xs text-ink-muted">{confirmDetail}</p>
+          <div className="line-clamp-2 break-words [overflow-wrap:anywhere] text-xs font-semibold text-ink">
+            {ariaLabel}
+          </div>
+          <p className="break-words [overflow-wrap:anywhere] text-xs text-ink-muted">
+            {confirmDetail}
+          </p>
           <div className="flex items-center justify-end gap-1.5 pt-1">
             <Button
               type="button"
