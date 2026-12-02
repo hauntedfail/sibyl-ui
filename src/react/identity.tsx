@@ -45,7 +45,7 @@ export function IdentityLabel({
     <span
       title={tooltip}
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs leading-4 whitespace-nowrap text-ink",
+        "inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs leading-4 whitespace-nowrap text-ink",
         className,
       )}
     >
@@ -54,9 +54,9 @@ export function IdentityLabel({
       {identity.kind === "agent_sister" && <Orbit className={iconCls} />}
       {identity.kind === "portal_user" && <User className={iconCls} />}
       {identity.kind === "system" && <Terminal className={iconCls} />}
-      <span className="truncate font-mono font-medium">{identity.label}</span>
+      <span className="min-w-0 truncate font-mono font-medium">{identity.label}</span>
       {!compact && identity.roleLabel && (
-        <span className="text-ink-muted">· {identity.roleLabel}</span>
+        <span className="shrink-0 text-ink-muted">· {identity.roleLabel}</span>
       )}
     </span>
   );
@@ -80,19 +80,19 @@ export function OwnershipPair({
 
   if (same) {
     return (
-      <div className={cn("flex items-center", className)}>
+      <div className={cn("flex min-w-0 items-center", className)}>
         <IdentityLabel identity={owner} compact />
       </div>
     );
   }
 
   return (
-    <div className={cn("flex flex-col gap-0.5", className)}>
-      <div className="flex items-center gap-1.5">
+    <div className={cn("flex min-w-0 flex-col gap-0.5", className)}>
+      <div className="flex min-w-0 items-center gap-1.5">
         <span className="w-10 shrink-0 text-xs text-ink-muted">Held</span>
         <IdentityLabel identity={custodian} compact />
       </div>
-      <div className="flex items-center gap-1.5">
+      <div className="flex min-w-0 items-center gap-1.5">
         <span className="w-10 shrink-0 text-xs text-ink-muted">Admin</span>
         <IdentityLabel identity={owner} compact />
       </div>

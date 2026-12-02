@@ -82,8 +82,8 @@ export const RankedBarChart = React.memo(function RankedBarChart({
               onItemClick && "cursor-pointer",
             )}
           >
-            <div className="flex items-baseline justify-between gap-3 text-xs">
-              <div className="flex min-w-0 items-center gap-2">
+            <div className="flex min-w-0 items-baseline justify-between gap-3 text-xs">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
                 {item.color && (
                   <span
                     aria-hidden="true"
@@ -92,15 +92,18 @@ export const RankedBarChart = React.memo(function RankedBarChart({
                   />
                 )}
                 <span
+                  title={item.label}
                   className={cn(
-                    "truncate text-sm font-medium text-ink",
+                    "min-w-0 truncate text-sm font-medium text-ink",
                     monoLabel && "font-mono text-xs",
                   )}
                 >
                   {item.label}
                 </span>
                 {item.sublabel && (
-                  <span className="truncate text-xs text-ink-muted">{item.sublabel}</span>
+                  <span className="hidden shrink-0 truncate text-xs text-ink-muted sm:inline">
+                    {item.sublabel}
+                  </span>
                 )}
               </div>
               <div className="flex shrink-0 items-baseline gap-2.5 font-mono tabular-nums">
@@ -312,15 +315,19 @@ export const DonutBreakdownChart = React.memo(function DonutBreakdownChart({
                     : "hover:bg-surface-hover",
               )}
             >
-              <div className="flex min-w-0 items-center gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 shrink-0 rounded-xs"
                   style={{ backgroundColor: s.color }}
                 />
-                <span className="truncate font-medium text-ink">{s.label}</span>
+                <span title={s.label} className="min-w-0 truncate font-medium text-ink">
+                  {s.label}
+                </span>
                 {s.sublabel && (
-                  <span className="truncate text-ink-muted">{s.sublabel}</span>
+                  <span className="hidden shrink-0 truncate text-ink-muted sm:inline">
+                    {s.sublabel}
+                  </span>
                 )}
               </div>
               <div className="flex shrink-0 items-baseline gap-2.5 font-mono tabular-nums">

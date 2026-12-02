@@ -11,7 +11,7 @@ export const DataTable = React.memo(function DataTable({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    <div className={cn("min-w-0 w-full overflow-x-auto", className)}>
       <table className={cn("w-full text-left text-sm leading-relaxed", minWidthClass)}>
         {children}
       </table>
