@@ -46,7 +46,7 @@ export function PageHeader({
 }) {
   return (
     <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-line pb-3">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_14rem]">
         <h1 className="break-words [overflow-wrap:anywhere] text-lg font-semibold tracking-tight text-ink">
           {title}
         </h1>

@@ -167,7 +167,7 @@ export function DataPanel({
   return (
     <Card className={cn("min-w-0 overflow-hidden", className)}>
       <CardHeader className="gap-x-3 gap-y-2 px-4 py-2.5">
-        <div className="min-w-0 flex-1 space-y-0.5">
+        <div className="min-w-0 flex-[1_1_12rem] space-y-0.5">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
             {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
             <h2 className="min-w-0 break-words [overflow-wrap:anywhere] text-sm font-medium tracking-tight text-ink">
