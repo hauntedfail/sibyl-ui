@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "../utils/cn.js";
 
-export function DataTable({
+export const DataTable = React.memo(function DataTable({
   className,
   children,
   minWidthClass,
@@ -17,7 +17,7 @@ export function DataTable({
       </table>
     </div>
   );
-}
+});
 
 export function TableHead({
   className,

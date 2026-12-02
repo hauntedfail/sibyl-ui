@@ -85,7 +85,7 @@ export function SectionHeading({
 
 export type StatCardTone = "default" | "accent" | "warn" | "danger";
 
-export function StatCard({
+export const StatCard = React.memo(function StatCard({
   label,
   value,
   sub,
@@ -160,7 +160,7 @@ export function StatCard({
   }
 
   return <div className="px-3.5 py-2.5">{body}</div>;
-}
+});
 
 export const INPUT_CLASS =
   "h-8 w-full rounded border border-line-strong bg-input px-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus:border-accent-bright focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:bg-rail disabled:text-ink-muted disabled:border-line";
@@ -236,13 +236,17 @@ export function FilterChip({
   );
 }
 
-export function InlineNotice({
+export const InlineNotice = React.memo(function InlineNotice({
   tone = "neutral",
   children,
+  onDismiss,
+  dismissLabel = "Dismiss",
   className,
 }: {
   tone?: "neutral" | "ok" | "info" | "warn" | "danger" | "err";
   children: React.ReactNode;
+  onDismiss?: () => void;
+  dismissLabel?: string;
   className?: string;
 }) {
   const toneCls =
@@ -259,14 +263,28 @@ export function InlineNotice({
   return (
     <div
       role={tone === "danger" || tone === "err" ? "alert" : "status"}
-      className={cn("rounded-lg border px-4 py-2.5 text-sm", toneCls, className)}
+      className={cn(
+        "rounded-lg border px-4 py-2.5 text-sm",
+        onDismiss && "flex items-center justify-between gap-3",
+        toneCls,
+        className,
+      )}
     >
-      {children}
+      {onDismiss ? <span className="min-w-0 flex-1">{children}</span> : children}
+      {onDismiss && (
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-current transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright"
+        >
+          {dismissLabel}
+        </button>
+      )}
     </div>
   );
-}
+});
 
-export function EmptyState({
+export const EmptyState = React.memo(function EmptyState({
   title,
   description,
   action,
@@ -288,4 +306,4 @@ export function EmptyState({
       {action && <div className="mt-4 flex justify-center">{action}</div>}
     </div>
   );
-}
+});
