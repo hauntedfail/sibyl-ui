@@ -29,7 +29,7 @@ export interface RankedBarItem {
   segments?: RankedBarSegment[];
 }
 
-export function RankedBarChart({
+export const RankedBarChart = React.memo(function RankedBarChart({
   items,
   maxItems = 8,
   scaleMode = "relative",
@@ -50,12 +50,13 @@ export function RankedBarChart({
   onItemClick?: (item: RankedBarItem) => void;
   className?: string;
 }) {
-  const positive = items.filter((item) => item.value > 0);
-  if (positive.length === 0) {
+  const { visible, maxVal } = React.useMemo(() => {
+    const pos = items.filter((item) => item.value > 0).slice(0, maxItems);
+    return { visible: pos, maxVal: Math.max(...pos.map((it) => it.value), 1) };
+  }, [items, maxItems]);
+  if (visible.length === 0) {
     return <EmptyState title={emptyTitle} description={emptyDescription} className={cn("py-8", className)} />;
   }
-  const visible = positive.slice(0, maxItems);
-  const maxVal = Math.max(...visible.map((it) => it.value), 1);
 
   return (
     <div role="list" aria-label={ariaLabel} className={cn("space-y-3", className)}>
@@ -149,7 +150,7 @@ export function RankedBarChart({
       })}
     </div>
   );
-}
+});
 
 export interface DonutSlice {
   key: string;
@@ -165,7 +166,7 @@ const DONUT_R = 58;
 const DONUT_STROKE = 16;
 const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_R;
 
-export function DonutBreakdownChart({
+export const DonutBreakdownChart = React.memo(function DonutBreakdownChart({
   slices,
   centerValue,
   centerLabel,
@@ -189,24 +190,19 @@ export function DonutBreakdownChart({
   const [hoveredKey, setHoveredKey] = React.useState<string | null>(null);
   const activeKey = hoveredKey ?? selectedKey;
 
-  const positive = slices.filter((s) => s.value > 0);
-  const total = positive.reduce((acc, s) => acc + s.value, 0);
+  const { total, enriched } = React.useMemo(() => {
+    const pos = slices.filter((s) => s.value > 0);
+    const sum = pos.reduce((acc, s) => acc + s.value, 0);
+    if (pos.length === 0 || sum <= 0) return { total: 0, enriched: [] };
+    return {
+      total: sum,
+      enriched: pos.map((s, idx) => ({ ...s, color: s.color ?? chartSeriesColor(idx), pct: (s.value / sum) * 100 })),
+    };
+  }, [slices]);
 
-  if (positive.length === 0 || total <= 0) {
-    return (
-      <EmptyState
-        title={emptyTitle}
-        description={emptyDescription}
-        className={cn("py-8", className)}
-      />
-    );
+  if (enriched.length === 0 || total <= 0) {
+    return <EmptyState title={emptyTitle} description={emptyDescription} className={cn("py-8", className)} />;
   }
-
-  const enriched = positive.map((s, idx) => ({
-    ...s,
-    color: s.color ?? chartSeriesColor(idx),
-    pct: (s.value / total) * 100,
-  }));
 
   const activeSlice = activeKey
     ? enriched.find((s) => s.key === activeKey) ?? null
@@ -339,4 +335,4 @@ export function DonutBreakdownChart({
       </div>
     </div>
   );
-}
+});

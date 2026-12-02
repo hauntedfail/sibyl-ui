@@ -32,6 +32,7 @@ export {
 } from "./chart-breakdown.js";
 export { CodeBlock, type CodeBlockProps } from "./code-block.js";
 export { ConfirmDialog } from "./confirm-dialog.js";
+export { CopyButton, type CopyButtonProps } from "./copy-button.js";
 export {
   DataTable,
   TableBody,
@@ -42,6 +43,12 @@ export {
   TableTh,
 } from "./data-table.js";
 export { DeleteButton, type DeleteButtonProps } from "./delete-button.js";
+export {
+  DetailInspector,
+  SplitDetailLayout,
+  type DetailInspectorProps,
+  type SplitDetailLayoutProps,
+} from "./detail-inspector.js";
 export {
   Dialog,
   DialogBody,
@@ -69,6 +76,11 @@ export {
   KpiStrip,
   PortalPage,
 } from "./layout.js";
+export {
+  LiveDataGate,
+  type FreshnessStatus,
+  type LiveDataGateProps,
+} from "./live-data-gate.js";
 export {
   InlineMeter,
   UsageMeter,
@@ -99,6 +111,12 @@ export {
   Textarea,
   type StatCardTone,
 } from "./primitives.js";
+export {
+  InfiniteScrollSentinel,
+  useProgressiveSlice,
+  type ProgressiveSliceResult,
+} from "./progressive-list.js";
+export { SearchInput, type SearchInputProps } from "./search-input.js";
 export {
   Select,
   SelectContent,

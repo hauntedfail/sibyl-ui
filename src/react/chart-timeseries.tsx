@@ -48,7 +48,7 @@ function defaultFormat(v: number): string {
   return Number.isInteger(v) ? String(v) : v.toFixed(2);
 }
 
-export function TimeSeriesChart({
+export const TimeSeriesChart = React.memo(function TimeSeriesChart({
   points,
   variant = "bar",
   tone = "accent",
@@ -80,7 +80,35 @@ export function TimeSeriesChart({
   const [activeIdx, setActiveIdx] = React.useState<number | null>(null);
   const gradientId = React.useId().replace(/:/g, "");
 
-  if (points.length === 0 || !points.some((p) => p.value > 0)) {
+  const geom = React.useMemo(() => {
+    const plotW = VB_W - PAD_L - PAD_R;
+    const plotH = Math.max(80, height - PAD_T - PAD_B);
+    const hasPositive = points.some((p) => p.value > 0);
+    if (points.length === 0 || !hasPositive) return null;
+    const rawMax = Math.max(...points.map((p) => p.value), 0);
+    const ceiling = niceMax(rawMax);
+    const yTicks = buildYAxisTicks(ceiling, 3);
+    const xLabelIdx = pickXAxisLabelIndices(points.length, 7);
+    const slotW = plotW / points.length;
+    const barW = Math.max(4, Math.min(34, slotW * 0.66));
+    const areaCoords = points.map((p, i) => ({
+      x:
+        points.length === 1
+          ? PAD_L + plotW / 2
+          : PAD_L + (i / (points.length - 1)) * plotW,
+      y: PAD_T + plotH - (Math.max(0, p.value) / ceiling) * plotH,
+    }));
+    const linePath = areaCoords
+      .map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
+      .join(" ");
+    const fillPath =
+      areaCoords.length > 1
+        ? `${linePath} L${areaCoords[areaCoords.length - 1].x.toFixed(1)},${(PAD_T + plotH).toFixed(1)} L${areaCoords[0].x.toFixed(1)},${(PAD_T + plotH).toFixed(1)} Z`
+        : "";
+    return { plotW, plotH, rawMax, ceiling, yTicks, xLabelIdx, slotW, barW, areaCoords, linePath, fillPath };
+  }, [points, height]);
+
+  if (!geom) {
     return (
       <EmptyState
         title={emptyTitle}
@@ -90,35 +118,13 @@ export function TimeSeriesChart({
     );
   }
 
-  const plotW = VB_W - PAD_L - PAD_R;
-  const plotH = Math.max(80, height - PAD_T - PAD_B);
-  const rawMax = Math.max(...points.map((p) => p.value), 0);
-  const ceiling = niceMax(rawMax);
-  const yTicks = buildYAxisTicks(ceiling, 3);
-  const xLabelIdx = pickXAxisLabelIndices(points.length, 7);
-  const slotW = plotW / points.length;
-  const barW = Math.max(4, Math.min(34, slotW * 0.66));
+  const { plotW, plotH, rawMax, ceiling, yTicks, xLabelIdx, slotW, barW, areaCoords, linePath, fillPath } = geom;
   const primaryFill = chartColor(tone);
   const tickFmt = formatTick ?? formatValue;
   const activePoint =
     activeIdx !== null && activeIdx >= 0 && activeIdx < points.length
       ? points[activeIdx]
       : null;
-
-  const areaCoords = points.map((p, i) => ({
-    x:
-      points.length === 1
-        ? PAD_L + plotW / 2
-        : PAD_L + (i / (points.length - 1)) * plotW,
-    y: PAD_T + plotH - (Math.max(0, p.value) / ceiling) * plotH,
-  }));
-  const linePath = areaCoords
-    .map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
-    .join(" ");
-  const fillPath =
-    areaCoords.length > 1
-      ? `${linePath} L${areaCoords[areaCoords.length - 1].x.toFixed(1)},${(PAD_T + plotH).toFixed(1)} L${areaCoords[0].x.toFixed(1)},${(PAD_T + plotH).toFixed(1)} Z`
-      : "";
 
   return (
     <div className={cn("space-y-2.5", className)} onMouseLeave={() => setActiveIdx(null)}>
@@ -299,4 +305,4 @@ export function TimeSeriesChart({
       </svg>
     </div>
   );
-}
+});

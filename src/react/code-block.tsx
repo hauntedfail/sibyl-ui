@@ -34,7 +34,7 @@ export type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   highlightLines?: number[];
 };
 
-export function CodeBlock({
+export const CodeBlock = React.memo(function CodeBlock({
   code,
   language = "text",
   filename,
@@ -48,7 +48,10 @@ export function CodeBlock({
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
-  const highlighted = new Set(highlightLines ?? []);
+  const highlighted = React.useMemo(
+    () => new Set(highlightLines ?? []),
+    [highlightLines],
+  );
 
   useEffect(() => {
     return () => {
@@ -141,4 +144,4 @@ export function CodeBlock({
       </div>
     </div>
   );
-}
+});
