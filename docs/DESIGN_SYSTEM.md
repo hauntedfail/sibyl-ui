@@ -1,6 +1,6 @@
 # Sibyl UI Design System (`@hauntedfail/sibyl-ui`)
 
-Last reviewed: 2026-11-29
+Last reviewed: 2026-12-06
 
 `@hauntedfail/sibyl-ui` is the standalone UI framework for Sibyl web applications. Centralizing tokens, layout templates, calm monochrome-first primitives, and Lean 4 formal proofs into a dedicated package enforces cross-application uniformity at the physical dependency boundary rather than via prose guidelines.
 
@@ -18,7 +18,7 @@ Defined once in `src/tokens/colors.ts`, exposed to Tailwind CSS v4 in `styles/th
 ## 3. Closed UI Grammar & Chromatic Budget
 
 - **Closed badge tones**: `neutral` (default), `accent`, `warn`, `danger`.
-- **Identity & severity**: use `IdentityLabel`, `OwnershipPair`, `SeverityLabel`, and `StatusDot` (plain monochrome typography + 6px status dot) rather than colored boxes.
+- **Identity & severity**: use `IdentityLabel`, `OwnershipPair`, `SeverityLabel`, and `StatusLabel` (plain monochrome typography, zero circular status dots) rather than colored boxes.
 - **Chromatic budget**: at most `1` chromatic badge per table row, at most `2` total pills per table row, at most `4` KPIs per `KpiStrip`, and minimum readable font size `12px`.
 - **Self-hosted EN + JA + Mono typography**: `styles/theme.css` bundles `@fontsource-variable/inter`, `@fontsource/ibm-plex-sans-jp` (`400`, `500`, `600`, `700` to prevent synthetic CJK bolding), and `@fontsource-variable/jetbrains-mono`, including `"IBM Plex Sans JP"` fallback in both `--font-sans` and `--font-mono`. `:lang(ja)` enables `line-break: strict` and `text-autospace: normal`; proportional metrics (`font-feature-settings: "palt" 1`) and `word-break: auto-phrase` are restricted strictly to headings (`h1`–`h3`).
 
@@ -26,7 +26,7 @@ Defined once in `src/tokens/colors.ts`, exposed to Tailwind CSS v4 in `styles/th
 
 Every consuming application composes pages exclusively from the closed layout template set:
 
-- `ConsolePage`: standard operator console page (`PageHeader` + optional `InlineNotice`, `KpiStrip`, toolbar, and `DataPanel` / table content).
+- `ConsolePage`: standard operator console page (`PageHeader` + optional `InlineNotice`, toolbar/tabs, `KpiStrip`, and `DataPanel` / table content).
 - `PortalPage`: self-service portal surface.
 - `CanvasPage`: interactive graph/topology workspace.
 

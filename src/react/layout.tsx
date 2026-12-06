@@ -10,8 +10,8 @@ export function ConsolePage({
   description,
   actions,
   notice,
-  kpis,
   toolbar,
+  kpis,
   children,
   className,
 }: {
@@ -19,8 +19,8 @@ export function ConsolePage({
   description?: string;
   actions?: React.ReactNode;
   notice?: React.ReactNode;
-  kpis?: React.ReactNode;
   toolbar?: React.ReactNode;
+  kpis?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -31,8 +31,8 @@ export function ConsolePage({
     >
       <PageHeader title={title} description={description} actions={actions} />
       {notice}
-      {kpis}
       {toolbar}
+      {kpis}
       {children}
     </div>
   );
@@ -147,18 +147,14 @@ export function FilterToolbar({
  */
 export function DataPanel({
   title,
-  subtitle,
   meta,
-  icon,
   actions,
   banner,
   children,
   className,
 }: {
   title: React.ReactNode;
-  subtitle?: React.ReactNode;
   meta?: React.ReactNode;
-  icon?: React.ReactNode;
   actions?: React.ReactNode;
   banner?: React.ReactNode;
   children: React.ReactNode;
@@ -167,20 +163,14 @@ export function DataPanel({
   return (
     <Card className={cn("min-w-0 overflow-hidden", className)}>
       <CardHeader className="gap-x-3 gap-y-2 px-4 py-2.5">
-        <div className="min-w-0 flex-[1_1_12rem] space-y-0.5">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-            {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-            <h2 className="min-w-0 break-words [overflow-wrap:anywhere] text-sm font-medium tracking-tight text-ink">
-              {title}
-            </h2>
-            {meta !== undefined && (
-              <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">
-                {meta}
-              </span>
-            )}
-          </div>
-          {subtitle && (
-            <p className="break-words [overflow-wrap:anywhere] text-xs text-ink-muted">{subtitle}</p>
+        <div className="flex min-w-0 flex-[1_1_12rem] flex-wrap items-center gap-x-2 gap-y-0.5">
+          <h2 className="min-w-0 break-words [overflow-wrap:anywhere] text-sm font-medium tracking-tight text-ink">
+            {title}
+          </h2>
+          {meta !== undefined && (
+            <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">
+              {meta}
+            </span>
           )}
         </div>
         {actions && (

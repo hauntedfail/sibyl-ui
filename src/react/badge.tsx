@@ -43,9 +43,12 @@ export function Badge({ className, tone = "neutral", ...props }: BadgeProps) {
   );
 }
 
-export type StatusDotTone = "neutral" | "ok" | "accent" | "warn" | "danger";
+export type StatusLabelTone = "neutral" | "ok" | "accent" | "warn" | "danger";
 
-const STATUS_TEXT: Record<StatusDotTone, string> = {
+/** @deprecated Use `StatusLabelTone` instead. */
+export type StatusDotTone = StatusLabelTone;
+
+const STATUS_TEXT: Record<StatusLabelTone, string> = {
   neutral: "text-ink-muted",
   ok: "text-ink-secondary",
   accent: "text-accent-bright",
@@ -57,12 +60,12 @@ const STATUS_TEXT: Record<StatusDotTone, string> = {
  * Restrained inline typographic status indicator — plain semantic text with
  * zero decorative circle dots or pill chrome.
  */
-export function StatusDot({
+export function StatusLabel({
   tone = "neutral",
   label,
   className,
 }: {
-  tone?: StatusDotTone;
+  tone?: StatusLabelTone;
   label?: React.ReactNode;
   className?: string;
 }) {
@@ -80,9 +83,12 @@ export function StatusDot({
   );
 }
 
+/** @deprecated Use `StatusLabel` instead. */
+export const StatusDot = StatusLabel;
+
 /**
  * Maps operational status strings to the calm 4-tone badge grammar.
- * Healthy/routine states stay `neutral` (use `StatusDot` for live health);
+ * Healthy/routine states stay `neutral` (use `StatusLabel` for live health);
  * color is reserved strictly for caution (`warn`) and fault (`danger`).
  */
 export function statusToTone(status: string): BadgeTone {

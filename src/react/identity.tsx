@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Cpu, Orbit, ShieldCheck, Terminal, User } from "lucide-react";
-import { StatusDot, type StatusDotTone } from "./badge.js";
+import { StatusLabel, type StatusLabelTone } from "./badge.js";
 import { cn } from "../utils/cn.js";
 
 export type IdentityKind =
@@ -102,7 +102,7 @@ export function OwnershipPair({
 
 const SEVERITY_CONFIG: Record<
   SeverityLevel,
-  { label: string; tone: StatusDotTone }
+  { label: string; tone: StatusLabelTone }
 > = {
   fleet_critical: { label: "Fleet critical", tone: "danger" },
   agent_live: { label: "Agent live", tone: "warn" },
@@ -111,7 +111,7 @@ const SEVERITY_CONFIG: Record<
 };
 
 /**
- * Restrained severity indicator — plain dot + text instead of loud filled pills.
+ * Restrained severity indicator — plain semantic typography instead of loud filled pills.
  */
 export function SeverityLabel({
   level,
@@ -121,5 +121,5 @@ export function SeverityLabel({
   className?: string;
 }) {
   const item = SEVERITY_CONFIG[level] ?? SEVERITY_CONFIG.user_scoped;
-  return <StatusDot tone={item.tone} label={item.label} className={className} />;
+  return <StatusLabel tone={item.tone} label={item.label} className={className} />;
 }
