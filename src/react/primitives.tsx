@@ -91,7 +91,6 @@ export const StatCard = React.memo(function StatCard({
   label,
   value,
   sub,
-  icon,
   href,
   linkComponent,
   accent = "default",
@@ -100,7 +99,6 @@ export const StatCard = React.memo(function StatCard({
   label: string;
   value: React.ReactNode;
   sub?: React.ReactNode;
-  icon?: React.ReactNode;
   href?: string;
   linkComponent?: React.ComponentType<{
     href: string;
@@ -121,9 +119,8 @@ export const StatCard = React.memo(function StatCard({
 
   const body = (
     <>
-      <div className="flex min-w-0 items-center gap-1.5 text-ink-muted">
-        {icon && <span className="shrink-0 text-ink-muted">{icon}</span>}
-        <span className="min-w-0 truncate text-[13px] font-medium">{label}</span>
+      <div className="min-w-0 truncate text-[13px] font-medium text-ink-muted">
+        {label}
       </div>
       <div
         data-sibyl-stat-value="true"

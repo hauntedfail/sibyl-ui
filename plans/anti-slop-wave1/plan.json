@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "intent": "implement",
+  "outcome": "Tighten @hauntedfail/sibyl-ui Wave-1 decorative slots, replace raw chart color strings with token-indexed seriesIndex, remove filler chart empty descriptions and false 6px dot docs, and reorder ConsolePage toolbar above kpis while keeping Lean 4 proofs and design verification green.",
+  "non_goals": [
+    "Do not remove StatCard.sub telemetry slot.",
+    "Do not lock CardHeader into a rigid non-composable prop-only API in Wave 1.",
+    "Do not alter color token hex values or Lean 4 contrast theorems."
+  ],
+  "constraints": [
+    "All files under src/ must stay <= 350 lines per .birkin/config.yaml.",
+    "Maintain strict TypeScript compilation and 3-way token/Lean parity.",
+    "Keep deprecated StatusDot/StatusDotTone aliases for zero-breakage migration."
+  ],
+  "evidence": [
+    "docs/DESIGN_SYSTEM.md",
+    "src/react/layout.tsx",
+    "src/react/primitives.tsx",
+    "src/react/chart-breakdown.tsx",
+    "src/react/chart-timeseries.tsx",
+    "src/react/badge.tsx"
+  ],
+  "questions": [],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Close decorative DS props, replace chart raw color with seriesIndex, and clean docs/empty copy",
+      "context": "docs/DESIGN_SYSTEM.md, README.md, src/react/badge.tsx, src/react/identity.tsx, and src/react/index.ts have already been updated with StatusLabel and docs cleanup. Complete the remaining edits in src/react/layout.tsx, src/react/primitives.tsx, src/react/chart-breakdown.tsx, and src/react/chart-timeseries.tsx.",
+      "expected_behavior": "DataPanel no longer accepts decorative icon or subtitle props; StatCard no longer accepts icon while retaining sub; ConsolePage renders toolbar before kpis; RankedBarChart, DonutBreakdownChart, and TimeSeriesChart replace raw string color props with token-indexed seriesIndex?: number and omit 'will appear here' default emptyDescription strings.",
+      "status": "done",
+      "depends_on": [],
+      "allowed_paths": [
+        "docs/DESIGN_SYSTEM.md",
+        "README.md",
+        "src/react/badge.tsx",
+        "src/react/identity.tsx",
+        "src/react/index.ts",
+        "src/react/layout.tsx",
+        "src/react/primitives.tsx",
+        "src/react/chart-breakdown.tsx",
+        "src/react/chart-timeseries.tsx"
+      ],
+      "forbidden_paths": [
+        "src/tokens/",
+        "styles/",
+        "proofs/",
+        ".birkin/"
+      ],
+      "acceptance": [
+        "DataPanel removes icon and subtitle props; StatCard removes icon prop and retains sub.",
+        "ConsolePage renders toolbar above kpis.",
+        "DonutSlice, RankedBarItem, RankedBarSegment, TimeSeriesSegment, and TimeSeriesLegendItem replace color?: string with seriesIndex?: number resolved through chartSeriesColor().",
+        "No 'will appear here' default emptyDescription strings remain in chart components.",
+        "npm run verify:design, npm run typecheck, and npm run build all exit 0."
+      ],
+      "verification": [
+        {
+          "method": "npm run verify:design",
+          "expected": "Exits 0 with [PASS] 3-way parity output"
+        },
+        {
+          "method": "npm run typecheck",
+          "expected": "Exits 0 with zero TypeScript errors"
+        },
+        {
+          "method": "npm run build",
+          "expected": "Exits 0 and emits dist/ declarations and ESM output"
+        }
+      ],
+      "stop_conditions": [
+        "Any file exceeds 350 lines.",
+        "npm run verify:design or tsc fails unexpectedly."
+      ],
+      "owner": "implementation",
+      "role": "implement",
+      "weight": "M",
+      "completion_evidence": [
+        "npm run verify:design PASS (19 tokens in 3-way parity, 53 sRGB channels exact)",
+        "npm run typecheck PASS (0 errors)",
+        "npm run build PASS (dist emitted)",
+        "birkin prove PASS (14 theorems, 11 Lean theorems audited)",
+        "birkin check --run-verify PASS (files=44, findings=0, receipt=7bc5a34f37316814)"
+      ]
+    }
+  ]
+}

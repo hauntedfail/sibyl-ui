@@ -17,7 +17,7 @@ export interface TimeSeriesSegment {
   key: string;
   label: string;
   value: number;
-  color?: string;
+  seriesIndex?: number;
 }
 
 export interface TimeSeriesPoint {
@@ -32,7 +32,7 @@ export interface TimeSeriesPoint {
 export interface TimeSeriesLegendItem {
   key: string;
   label: string;
-  color?: string;
+  seriesIndex?: number;
 }
 
 const VB_W = 640;
@@ -60,7 +60,7 @@ export const TimeSeriesChart = React.memo(function TimeSeriesChart({
   summaryValue,
   seriesLegend,
   emptyTitle = "No activity in this window",
-  emptyDescription = "Data points will appear here once events are recorded.",
+  emptyDescription,
   className,
 }: {
   points: TimeSeriesPoint[];
@@ -164,7 +164,7 @@ export const TimeSeriesChart = React.memo(function TimeSeriesChart({
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 shrink-0 rounded-xs"
-                  style={{ backgroundColor: item.color ?? chartSeriesColor(idx) }}
+                  style={{ backgroundColor: chartSeriesColor(item.seriesIndex ?? idx) }}
                 />
                 <span className="max-w-[110px] truncate">{item.label}</span>
               </span>
@@ -231,7 +231,7 @@ export const TimeSeriesChart = React.memo(function TimeSeriesChart({
                       <rect
                         key={s.key} x={x} y={Math.max(PAD_T, cursorY)} width={barW}
                         height={Math.max(1, segH)} rx={si === segs.length - 1 ? 2 : 0}
-                        fill={s.color ?? chartSeriesColor(si)}
+                        fill={chartSeriesColor(s.seriesIndex ?? si)}
                         opacity={activeIdx !== null && !isActive ? 0.45 : 1}
                       />
                     );

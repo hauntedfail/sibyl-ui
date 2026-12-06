@@ -14,7 +14,7 @@ export interface RankedBarSegment {
   key: string;
   label: string;
   value: number;
-  color?: string;
+  seriesIndex?: number;
 }
 
 export interface RankedBarItem {
@@ -25,7 +25,7 @@ export interface RankedBarItem {
   valueText: string;
   sharePct?: number;
   tone?: ChartTone;
-  color?: string;
+  seriesIndex?: number;
   segments?: RankedBarSegment[];
 }
 
@@ -36,7 +36,7 @@ export const RankedBarChart = React.memo(function RankedBarChart({
   monoLabel = false,
   ariaLabel,
   emptyTitle = "No breakdown data",
-  emptyDescription = "Entries will appear here once usage or spend is recorded.",
+  emptyDescription,
   onItemClick,
   className,
 }: {
@@ -65,9 +65,11 @@ export const RankedBarChart = React.memo(function RankedBarChart({
           scaleMode === "percent" && typeof item.sharePct === "number"
             ? Math.max(0, Math.min(100, item.sharePct))
             : Math.max(2, Math.min(100, (item.value / maxVal) * 100));
+        const seriesColor =
+          item.seriesIndex !== undefined ? chartSeriesColor(item.seriesIndex) : undefined;
         // Never arbitrarily color rank #1 green/accent; color must encode real semantic identity.
         const fill =
-          item.color ??
+          seriesColor ??
           (item.tone ? chartColor(item.tone) : chartColor("inkSecondary"));
         const segs = item.segments?.filter((s) => s.value > 0) ?? [];
         const segSum = segs.reduce((acc, s) => acc + s.value, 0);
@@ -84,11 +86,11 @@ export const RankedBarChart = React.memo(function RankedBarChart({
           >
             <div className="flex min-w-0 items-baseline justify-between gap-3 text-xs">
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                {item.color && (
+                {seriesColor && (
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 shrink-0 rounded-xs"
-                    style={{ backgroundColor: item.color }}
+                    style={{ backgroundColor: seriesColor }}
                   />
                 )}
                 <span
@@ -133,7 +135,7 @@ export const RankedBarChart = React.memo(function RankedBarChart({
                       className="h-full transition-[width] duration-300 ease-out"
                       style={{
                         width: `${widthPct.toFixed(2)}%`,
-                        backgroundColor: seg.color ?? chartSeriesColor(si),
+                        backgroundColor: chartSeriesColor(seg.seriesIndex ?? si),
                       }}
                     />
                   );
@@ -161,7 +163,7 @@ export interface DonutSlice {
   sublabel?: string;
   value: number;
   valueText: string;
-  color?: string;
+  seriesIndex?: number;
 }
 
 const DONUT_SIZE = 160;
@@ -175,7 +177,7 @@ export const DonutBreakdownChart = React.memo(function DonutBreakdownChart({
   centerLabel,
   ariaLabel,
   emptyTitle = "No distribution data",
-  emptyDescription = "Proportional share will appear here once values are recorded.",
+  emptyDescription,
   selectedKey = null,
   onSelectKey,
   className,
@@ -199,7 +201,7 @@ export const DonutBreakdownChart = React.memo(function DonutBreakdownChart({
     if (pos.length === 0 || sum <= 0) return { total: 0, enriched: [] };
     return {
       total: sum,
-      enriched: pos.map((s, idx) => ({ ...s, color: s.color ?? chartSeriesColor(idx), pct: (s.value / sum) * 100 })),
+      enriched: pos.map((s, idx) => ({ ...s, color: chartSeriesColor(s.seriesIndex ?? idx), pct: (s.value / sum) * 100 })),
     };
   }, [slices]);
 

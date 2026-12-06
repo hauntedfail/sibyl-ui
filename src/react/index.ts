@@ -1,11 +1,13 @@
 export {
   Badge,
   StatusDot,
+  StatusLabel,
   statusToDotTone,
   statusToTone,
   type BadgeProps,
   type BadgeTone,
   type StatusDotTone,
+  type StatusLabelTone,
 } from "./badge.js";
 export { Button, type ButtonProps } from "./button.js";
 export {
